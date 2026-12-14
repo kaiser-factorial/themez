@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Primary — Component Reference</title>
+<link rel="stylesheet" href="dark-primary-theme.css">
+<style>
+  .wrap { max-width: 700px; margin: 0 auto; padding: 26px clamp(16px, 4vw, 36px) 34px; }
+  .sec { margin-bottom: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: start; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+  pre.cls { margin: 8px 0 0; font: 10px/1.5 ui-monospace, monospace; color: var(--dp-muted); white-space: pre-wrap; }
+  .topnav { display: flex; gap: 14px; font-size: 11px; margin-bottom: 20px; }
+</style>
+</head>
+<body class="theme-dark-primary">
+<div class="wrap">
+
+  <div class="topnav"><a href="../../index.html">← Themez</a><a href="SHOWCASE.html">Design canvas (SHOWCASE)</a><a href="../README.md">README</a></div>
+
+  <div class="dp-eyebrow"><span class="dp-dot dp-blue"></span> Dark Primary — class reference</div>
+  <h1 class="dp-h1">Curvature as structure</h1>
+  <p class="dp-lede">Every component from the design canvas as a plain class. One stylesheet, no runtime. Set the role with a hue modifier — <code>.dp-blue</code> state, <code>.dp-red</code> loss, <code>.dp-yellow</code> review, <code>.dp-green</code> valid.</p>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Buttons</div>
+    <div class="dp-btn-row">
+      <button class="dp-btn">Commit</button>
+      <button class="dp-btn dp-btn-outline dp-yellow">Preview</button>
+      <button class="dp-btn-quiet">Discard</button>
+      <button class="dp-btn-danger"><span>Discard</span></button>
+      <button class="dp-btn-danger dp-commit"><span>Discard</span></button>
+      <button class="dp-btn-danger dp-wipe"><span>Discard</span></button>
+      <button class="dp-btn dp-btn-sm dp-green">Show toast</button>
+      <button class="dp-btn" disabled>Send</button>
+    </div>
+    <pre class="cls">.dp-btn · .dp-btn-outline · .dp-btn-quiet · .dp-btn-danger (D4) · .dp-btn-danger.dp-commit (D5) · .dp-btn-danger.dp-wipe (D6)</pre>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Wave</div>
+    <div class="stack">
+      <span class="dp-wave dp-wave-spectrum"></span>
+      <span class="dp-wave dp-green"></span><span class="dp-wave dp-blue"></span>
+      <span class="dp-wave dp-yellow"></span><span class="dp-wave dp-red"></span><span class="dp-wave dp-grey"></span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Stats &amp; rings</div>
+    <div class="dp-stats">
+      <div class="dp-stat dp-blue"><span class="dp-ring" style="--pct:81"></span><div><div class="dp-stat-label">Retained</div><div class="dp-stat-value">81<small>%</small></div></div></div>
+      <div class="dp-stat dp-red"><span class="dp-ring" style="--pct:13"></span><div><div class="dp-stat-label">Dropped</div><div class="dp-stat-value">142</div></div></div>
+      <div class="dp-stat dp-yellow"><span class="dp-ring" style="--pct:34"></span><div><div class="dp-stat-label">Review</div><div class="dp-stat-value">4</div></div></div>
+      <div class="dp-stat dp-green"><span class="dp-ring" style="--pct:100"></span><div><div class="dp-stat-label">Validated</div><div class="dp-stat-value">77</div></div></div>
+    </div>
+    <div class="row" style="margin-top:12px; gap:26px">
+      <div class="dp-rings dp-yellow"><span class="dp-ring dp-ring-sm" style="--pct:40"></span></div>
+      <div class="dp-rings dp-yellow"><span class="dp-ring dp-ring-sm dp-ring-full"></span><span class="dp-ring dp-ring-sm" style="--pct:20"></span></div>
+      <div class="dp-rings dp-yellow"><span class="dp-ring dp-ring-sm dp-ring-full"></span><span class="dp-ring dp-ring-sm dp-ring-full"></span><span class="dp-ring dp-ring-sm dp-ring-full"></span><span class="dp-ring dp-ring-sm" style="--pct:70"></span></div>
+    </div>
+    <pre class="cls">.dp-stat.dp-{hue} · .dp-ring[style="--pct:81"] · .dp-ring-sm (count ring: one per ten, last partial)</pre>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Sequence — CSS-only arc spine</div>
+    <div class="dp-sequence">
+      <div class="dp-step dp-blue"><span class="dp-step-node">1</span><div class="dp-step-card"><div class="dp-step-title">Rules become sinusoids</div><div class="dp-step-body">Dividers drop to a dim neutral — on black, a coloured rule would outshout the boxes.</div></div></div>
+      <div class="dp-step dp-yellow"><span class="dp-step-node">2</span><div class="dp-step-card"><div class="dp-step-title">Bars become rings</div><div class="dp-step-body">The arc keeps full chroma.</div></div></div>
+      <div class="dp-step dp-green"><span class="dp-step-node">3</span><div class="dp-step-card"><div class="dp-step-title">One corner sweeps</div><div class="dp-step-body">Three corners stay sharp.</div></div></div>
+    </div>
+    <pre class="cls">.dp-sequence > .dp-step.dp-{hue} > .dp-step-node + .dp-step-card   (add .dp-hued to the sequence to colour the bows)</pre>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Transcript</div>
+    <div class="dp-transcript">
+      <div class="dp-msg dp-blue"><span class="dp-avatar dp-avatar-xs">O</span><div class="dp-msg-col"><div class="dp-msg-head"><span class="dp-msg-name">Operator</span><span class="dp-msg-time">14:23</span></div><div class="dp-bubble">Does a curve still read as Bauhaus?</div></div></div>
+      <div class="dp-event dp-green"><span>✓ Validated · 14:24</span></div>
+      <div class="dp-msg dp-msg-right dp-yellow"><span class="dp-avatar dp-avatar-xs">RD</span><div class="dp-msg-col"><div class="dp-msg-head"><span class="dp-msg-name">Review Desk</span><span class="dp-msg-time">14:23</span></div><div class="dp-bubble">Circle, square, triangle. You were only using one.</div></div></div>
+      <div class="dp-composer"><textarea rows="1" placeholder="Reply to the desk…"></textarea><button class="dp-btn dp-btn-outline dp-btn-sm">Send</button></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Badges &amp; chips</div>
+    <div class="row" style="margin-bottom:8px"><span class="dp-badge dp-blue">Running</span><span class="dp-badge dp-green">Valid</span><span class="dp-badge dp-yellow">Review</span><span class="dp-badge dp-red">Dropped</span><span class="dp-badge dp-grey">Archived</span></div>
+    <div class="row" style="margin-bottom:12px"><span class="dp-badge dp-badge-solid dp-blue">Running</span><span class="dp-badge dp-badge-solid dp-green">Valid</span><span class="dp-badge dp-badge-solid dp-yellow">Review</span><span class="dp-badge dp-badge-solid dp-red">Dropped</span></div>
+    <div class="row"><span class="dp-chip dp-blue">blue<button class="dp-chip-x" aria-label="Remove">×</button></span><span class="dp-chip dp-red">red<button class="dp-chip-x" aria-label="Remove">×</button></span>
+      <span class="dp-avatars" style="margin-left:12px"><span class="dp-avatar dp-blue">OP</span><span class="dp-avatar dp-red">SY</span><span class="dp-avatar dp-yellow">RV</span><span class="dp-avatar dp-grey">+3</span></span></div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Alerts, banner, toast</div>
+    <div class="stack">
+      <div class="dp-alert dp-blue"><div class="dp-alert-title">Sweep queued</div><div class="dp-alert-body">Four configurations will run once the current pass finishes.</div></div>
+      <div class="dp-alert dp-red"><div class="dp-alert-title">142 rows dropped</div><div class="dp-alert-body">Schema mismatch on the third column. Nothing was written.</div></div>
+      <div class="dp-banner dp-yellow"><div class="dp-banner-body"><div class="dp-banner-title">Four runs are awaiting review</div><div class="dp-banner-text">They will expire in 48 hours unless validated or archived.</div></div><button class="dp-btn dp-btn-outline">Review</button><button class="dp-close" aria-label="Dismiss">×</button></div>
+      <div><div class="dp-toast dp-green"><div><div class="dp-toast-title">Manifest accepted</div><div class="dp-toast-text">77 rows validated, 0 dropped.</div></div><button class="dp-close" aria-label="Dismiss">×</button></div></div>
+      <div><button class="dp-btn dp-btn-outline dp-btn-sm" onclick="document.getElementById('dlg').showModal()">Open dialog</button></div>
+    </div>
+    <dialog id="dlg" class="dp-dialog dp-red">
+      <div class="dp-dialog-head">Discard run<button class="dp-close" onclick="this.closest('dialog').close()" aria-label="Close">×</button></div>
+      <div class="dp-dialog-body"><p>sweep-014 has 142 unwritten rows. Discarding drops them permanently.</p>
+        <div class="dp-btn-row"><button class="dp-btn-danger dp-wipe" onclick="this.closest('dialog').close()"><span>Discard</span></button><button class="dp-btn-quiet dp-green" onclick="this.closest('dialog').close()">Keep</button></div></div>
+    </dialog>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Form controls</div>
+    <div class="grid">
+      <div><label class="dp-label" for="f1">Run label</label><input id="f1" class="dp-input" placeholder="sweep-014"><div class="dp-help">Lowercase, no spaces.</div></div>
+      <div><label class="dp-label" for="f2">Seeds</label><input id="f2" class="dp-input" value="0, 1, 2, four" aria-invalid="true"><div class="dp-help is-error">“four” is not an integer.</div></div>
+      <div><label class="dp-label" for="f3">Strategy</label><select id="f3" class="dp-select"><option>Grid</option><option>Random</option><option>Bayesian</option></select></div>
+      <div><label class="dp-label" for="f4">Notes</label><textarea id="f4" class="dp-textarea" rows="2" placeholder="What changed since the last pass?"></textarea></div>
+    </div>
+    <div class="row" style="gap:16px; margin-top:12px">
+      <label class="dp-choice"><input type="checkbox" class="dp-check" checked>Retain intermediates</label>
+      <label class="dp-choice"><input type="checkbox" class="dp-check">Notify on drop</label>
+      <label class="dp-choice"><input type="radio" name="m" class="dp-radio" checked>Validate first</label>
+      <label class="dp-choice"><input type="radio" name="m" class="dp-radio">Write immediately</label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div><label class="dp-choice"><input type="checkbox" role="switch" class="dp-switch" checked>Emissive accents</label><br><br>
+        <label class="dp-choice"><input type="checkbox" role="switch" class="dp-switch dp-green">Stream partial rows</label></div>
+      <div><div class="dp-meta" style="margin-bottom:9px">Threshold</div><input type="range" class="dp-range" value="42" style="--pct:42" oninput="this.style.setProperty('--pct', this.value)"></div>
+      <div><div class="dp-meta" style="margin-bottom:9px">Parallel workers</div><div class="dp-stepper"><button onclick="var o=this.nextElementSibling;o.textContent=Math.max(1,+o.textContent-1)">−</button><output>8</output><button onclick="var o=this.previousElementSibling;o.textContent=Math.min(64,+o.textContent+1)">+</button></div></div>
+      <div><div class="dp-meta" style="margin-bottom:9px">Filter runs</div><label class="dp-search"><svg viewBox="0 0 16 16" width="13" height="13"><circle cx="7" cy="7" r="4.5" fill="none" stroke="#8C877C" stroke-width="1.4"/><path d="M10.5 10.5 L14 14" stroke="#8C877C" stroke-width="1.4" stroke-linecap="round"/></svg><input type="search" placeholder="sweep-0…"></label></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Table</div>
+    <div class="dp-table-wrap"><table class="dp-table">
+      <thead><tr><th aria-sort="ascending">Run ▴</th><th>State</th><th class="dp-r">Retained</th><th class="dp-r">Δ</th></tr></thead>
+      <tbody>
+        <tr><td>sweep-012</td><td><span class="dp-badge dp-grey">Archived</span></td><td class="dp-r">89%</td><td class="dp-r" style="color:var(--dp-muted)">—</td></tr>
+        <tr><td>sweep-013</td><td><span class="dp-badge dp-green">Valid</span></td><td class="dp-r">77%</td><td class="dp-r dp-down">−12</td></tr>
+        <tr><td>sweep-014</td><td><span class="dp-badge dp-blue">Running</span></td><td class="dp-r">81%</td><td class="dp-r dp-up">+4</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Tabs, segmented, accordion</div>
+    <div class="dp-tabs" role="tablist" style="margin-bottom:12px"><button class="dp-tab" role="tab" aria-selected="true">Overview</button><button class="dp-tab" role="tab">Geometry</button><button class="dp-tab" role="tab">Type</button></div>
+    <div class="dp-seg" style="margin-bottom:14px"><button aria-pressed="true">Runs</button><button>Sweeps</button><button>Archive</button></div>
+    <div class="dp-acc">
+      <details class="dp-acc-item" open><summary>Why the line takes the colour</summary><div class="dp-acc-body">On black there is no ink to spend, so the 1px line itself carries the role.</div></details>
+      <details class="dp-acc-item"><summary>When a mark stops being countable</summary><div class="dp-acc-body">Past ten, one ring per ten with a partial last ring keeps the claim honest.</div></details>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Navigation, menus, tree</div>
+    <div class="dp-crumbs" style="margin-bottom:12px"><a href="#">Lab</a><span class="dp-sep">/</span><a href="#">Sweeps</a><span class="dp-sep">/</span><span aria-current="page">sweep-014</span></div>
+    <div class="grid">
+      <nav class="dp-nav"><a class="dp-nav-item" href="#">Runs</a><a class="dp-nav-item" href="#" aria-current="page">Sweeps</a><a class="dp-nav-item" href="#">Archive</a></nav>
+      <div class="stack"><div class="row"><kbd class="dp-kbd">⌘</kbd><kbd class="dp-kbd">↵</kbd><span style="color:var(--dp-text-2);font-size:11px">run the sweep</span></div>
+        <div style="margin-top:30px"><span class="dp-tip" tabindex="0" data-tip="A row survives every filter in the pass and is written to the output manifest.">What counts as retained?</span></div></div>
+      <div class="dp-menu"><button class="dp-menu-item">Duplicate<span class="dp-menu-keys">⌘D</span></button><button class="dp-menu-item">Rename<span class="dp-menu-keys">⌘R</span></button><div class="dp-menu-sep"></div><button class="dp-menu-item is-danger">Delete run<span class="dp-menu-keys">⌫</span></button></div>
+      <div class="dp-tree">
+        <details open><summary><span class="dp-dot dp-blue"></span>inputs</summary><div><a class="dp-tree-leaf" href="#">manifest.json</a><a class="dp-tree-leaf" href="#">seeds.csv</a></div></details>
+        <details><summary><span class="dp-dot dp-green"></span>outputs</summary><div><a class="dp-tree-leaf" href="#">retained.parquet</a></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Split button, pagination, date</div>
+    <div class="row" style="gap:20px; align-items:flex-start">
+      <div class="dp-split"><button class="dp-btn dp-btn-outline">Run sweep</button><button class="dp-split-toggle" aria-label="More">▾</button></div>
+      <div class="dp-pages"><button class="dp-icon-btn">◀</button><a class="dp-page" href="#">1</a><a class="dp-page" href="#" aria-current="page">2</a><a class="dp-page" href="#">3</a><span class="dp-page-gap">…</span><a class="dp-page" href="#">9</a><button class="dp-icon-btn">▶</button></div>
+      <div class="dp-cal"><div class="dp-cal-title">September 2026</div>
+        <div class="dp-cal-grid" id="cal"></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Progress</div>
+    <div class="stack">
+      <div class="dp-progress-row"><span class="dp-meta">Retained</span><span class="dp-progress dp-blue" style="--pct:81"></span><span>81%</span></div>
+      <div class="dp-progress-row"><span class="dp-meta">Reviewed</span><span class="dp-progress dp-yellow" style="--pct:34"></span><span>34%</span></div>
+      <div class="dp-progress-row"><span class="dp-meta">Stage</span><span class="dp-steps dp-green"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span></span><span></span><span></span></span><span style="color:var(--dp-green)">5/8</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="dp-eyebrow">Activity, loading, empty, dropzone</div>
+    <div class="row" style="gap:28px; margin-bottom:14px">
+      <span class="dp-spin dp-blue"></span><span class="dp-tri"><span></span><span></span><span></span></span><span class="dp-pulse"></span>
+    </div>
+    <div class="grid">
+      <div class="dp-card dp-card-bare"><div class="row" style="gap:10px;margin-bottom:11px"><span class="dp-skel dp-skel-circle"></span><span class="dp-skel" style="flex:1;height:9px"></span></div><div class="stack" style="gap:6px"><span class="dp-skel"></span><span class="dp-skel" style="width:78%"></span><span class="dp-skel" style="width:54%"></span></div></div>
+      <div class="dp-empty"><div class="dp-empty-title">No sweeps yet</div><div class="dp-note" style="max-width:30ch">Drop a manifest or start one from a previous run.</div><button class="dp-btn dp-btn-outline dp-btn-sm">New sweep</button></div>
+    </div>
+    <div class="dp-drop" style="margin-top:14px"><div style="font-size:11.5px">Drop a run manifest</div><div class="dp-note">JSON or CSV, up to 20 MB</div></div>
+  </section>
+
+</div>
+<script>
+  // tabs / segmented: single-select demo wiring
+  document.querySelectorAll('.dp-tabs, .dp-seg').forEach(function (g) {
+    var attr = g.classList.contains('dp-tabs') ? 'aria-selected' : 'aria-pressed';
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute(attr, x === b ? 'true' : 'false'); });
+    });
+  });
+  // calendar: Sept 2026 starts Tuesday
+  var cal = document.getElementById('cal'), h = '';
+  'SMTWTFS'.split('').forEach(function (d) { h += '<span class="dp-cal-head">' + d + '</span>'; });
+  h += '<span class="dp-cal-blank"></span><span class="dp-cal-blank"></span>';
+  for (var d = 1; d <= 30; d++) h += '<button class="dp-cal-day' + (d === 18 ? ' is-today' : '') + '"' + (d === 12 ? ' aria-selected="true"' : '') + '>' + d + '</button>';
+  cal.innerHTML = h;
+  cal.addEventListener('click', function (e) {
+    var b = e.target.closest('.dp-cal-day'); if (!b) return;
+    cal.querySelectorAll('.dp-cal-day').forEach(function (x) { x.removeAttribute('aria-selected'); });
+    b.setAttribute('aria-selected', 'true');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Primary — Curvature as structure</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #0A0A0A; font-family: 'Space Grotesk', sans-serif; }
+  input, textarea, select, button { box-sizing: border-box; }
+  a { color: #5B93FF; } a:hover { color: #FFD600; }
+  input::placeholder, textarea::placeholder { color: #8C877C; }
+  select option { background: #0F0F0F; color: #E8E4DA; }
+  @keyframes stepBump {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(0.82); background-color: #1F1E1B; color: #E8E4DA; }
+    100% { transform: scale(1); }
+  }
+  @keyframes ringSpin { to { transform: rotate(360deg); } }
+  @keyframes ringSpinRev { to { transform: rotate(-360deg); } }
+  @keyframes triWave {
+    0%, 100% { transform: translateY(3px); }
+    50%      { transform: translateY(-3px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(0.7); opacity: 0.45; }
+    50%      { transform: scale(1); opacity: 1; }
+  }
+  @keyframes skel {
+    0%   { opacity: 0.32; }
+    50%  { opacity: 0.72; }
+    100% { opacity: 0.32; }
+  }
+  @keyframes toastOut {
+    0%   { opacity: 1; transform: translateX(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-6px) scale(0.98); }
+  }
+  @keyframes toastIn {
+    0%   { opacity: 0; transform: translateX(-10px) translateY(4px); }
+    100% { opacity: 1; transform: translateX(0) translateY(0); }
+  }
+  @keyframes stripIn {
+    0%   { border-left-width: 14px; }
+    100% { border-left-width: 3px; }
+  }
+</style>
+</helmet>
+
+<div style="background: #0A0A0A; color: #E8E4DA; font-family: 'Space Grotesk', sans-serif; font-size: 12.5px; line-height: 1.5; padding: 26px clamp(16px, 4vw, 36px) 34px;">
+
+  <div style="max-width: 700px; margin: 0 auto;">
+
+    <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 22px;">
+      <span style="width: 9px; height: 9px; background: #5B93FF; display: inline-block; border-radius: 50%;"></span>
+      <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; color: #8C877C; font-weight: 500;">Direction B — dark</span>
+      <span style="font-size: 10px; letter-spacing: 0.04em; color: #8C877C;">— line, not ink</span>
+    </div>
+
+    <h1 style="font-size: 27px; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 700; color: #F4F1E8;">Curvature as structure</h1>
+    <p style="margin: 0 0 18px; max-width: 58ch; color: #A9A49A; text-wrap: pretty;">Inverted, the theme changes register. On paper the 2px black border was the structure and colour was an accent; on black there is no ink to spend, so the line itself takes the colour. Each surface is drawn in one hue at 1px — blue for state, red for loss, yellow for review, green for valid — and the colour is the only thing holding the box together.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+      <button style="padding: 7px 16px; font-family: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; color: #0A0A0A; background: #5B93FF; border: 1px solid #5B93FF; border-radius: 0 13px 0 13px; cursor: pointer; transition: transform 280ms cubic-bezier(.37,0,.16,1), border-radius 280ms cubic-bezier(.37,0,.16,1);" style-hover="transform: translateY(-2px); border-radius: 13px 0 13px 0;">Commit</button>
+      <button style="padding: 7px 16px; font-family: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; color: #FFD600; background: transparent; border: 1px solid #FFD600; border-radius: 0 13px 0 13px; cursor: pointer; transition: background-color 280ms ease, color 280ms ease, border-radius 280ms cubic-bezier(.37,0,.16,1);" style-hover="background: #FFD600; color: #0A0A0A; border-radius: 13px 0 13px 0;">Preview</button>
+      <button style="padding: 7px 4px 6px; font-family: inherit; font-size: 11.5px; letter-spacing: 0.01em; color: #8C877C; background: transparent; border: none; border-bottom: 1px solid #33312C; cursor: pointer; transition: color 240ms ease, border-color 240ms ease;" style-hover="color: #FF5A62; border-color: #FF5A62;">Discard</button>
+    </div>
+
+    <div style="border: 1px solid #33312C; border-radius: 0 0 0 20px; padding: 12px 12px 14px; margin-bottom: 20px;">
+      <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; margin-bottom: 12px; font-weight: 500;">Discard — the set worth keeping</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px;">
+
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <button style="padding: 7px 4px 6px; font-family: inherit; font-size: 11.5px; color: #8C877C; background: transparent; border: none; border-bottom: 1px solid #33312C; cursor: pointer; transition: color 240ms ease, border-color 240ms ease;" style-hover="color: #FF5A62; border-color: #FF5A62;">Discard</button>
+          <div style="font-size: 10.5px; color: #8C877C; line-height: 1.4;">D3 — no box, just a rule. Reads as a link, never as a peer to Commit.</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <button style="display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px 7px 12px; font-family: inherit; font-size: 11.5px; color: #8C877C; background: transparent; border: 1px solid #A8333B; border-radius: 13px 0 13px 0; cursor: pointer; transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease;" style-hover="color: #FF5A62; background: #150E0F; border-color: #FF5A62;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5A62; flex-shrink: 0;"></span>Discard</button>
+          <div style="font-size: 10.5px; color: #8C877C; line-height: 1.4;">D4 — mirrored cut, red kept as a dot. Legible as destructive at rest; only tints on hover.</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <button onMouseEnter="{{ enterD5 }}" onMouseLeave="{{ leaveD5 }}" style="{{ d5Btn }}"><span style="{{ d5Dot }}"></span><span style="{{ d5Label }}">Discard</span></button>
+          <div style="font-size: 10.5px; color: #8C877C; line-height: 1.4;">D5 — commits to it: fills solid red, the dot swells into a ring and the label shoves right.</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <button onMouseEnter="{{ enterD6 }}" onMouseLeave="{{ leaveD6 }}" style="{{ d6Btn }}"><span style="{{ d6Dot }}"></span><span style="{{ d6Label }}">Discard</span></button>
+          <div style="font-size: 10.5px; color: #8C877C; line-height: 1.4;">D6 — the fill wipes in from the left and the dot rides it across to the far side.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <svg viewBox="0 0 240 12" preserveAspectRatio="none" style="display: block; width: 100%; height: 12px; margin-bottom: 20px; overflow: visible;">
+      <defs>
+        <linearGradient id="waveHue" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5B93FF"></stop>
+          <stop offset="0.34" stop-color="#3BD16F"></stop>
+          <stop offset="0.64" stop-color="#FFD600"></stop>
+          <stop offset="1" stop-color="#FF5A62"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="url(#waveHue)" stroke-width="1.4"></path>
+    </svg>
+
+    <div style="display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px;">
+      <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500;">Wave — one hue at a time</div>
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <span style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #3BD16F; width: 44px; flex-shrink: 0;">Green</span>
+        <svg viewBox="0 0 240 12" preserveAspectRatio="none" style="display: block; flex: 1; height: 12px; overflow: visible;"><path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="#3BD16F" stroke-width="1.4"></path></svg>
+      </div>
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <span style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #5B93FF; width: 44px; flex-shrink: 0;">Blue</span>
+        <svg viewBox="0 0 240 12" preserveAspectRatio="none" style="display: block; flex: 1; height: 12px; overflow: visible;"><path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="#5B93FF" stroke-width="1.4"></path></svg>
+      </div>
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <span style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #FFD600; width: 44px; flex-shrink: 0;">Yellow</span>
+        <svg viewBox="0 0 240 12" preserveAspectRatio="none" style="display: block; flex: 1; height: 12px; overflow: visible;"><path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="#FFD600" stroke-width="1.4"></path></svg>
+      </div>
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <span style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #FF5A62; width: 44px; flex-shrink: 0;">Red</span>
+        <svg viewBox="0 0 240 12" preserveAspectRatio="none" style="display: block; flex: 1; height: 12px; overflow: visible;"><path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="#FF5A62" stroke-width="1.4"></path></svg>
+      </div>
+      <div style="display: flex; align-items: center; gap: 11px;">
+        <span style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #8C877C; width: 44px; flex-shrink: 0;">Grey</span>
+        <svg viewBox="0 0 240 12" preserveAspectRatio="none" style="display: block; flex: 1; height: 12px; overflow: visible;"><path d="M0 6 Q15 1 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6" fill="none" stroke="#6B6761" stroke-width="1.4"></path></svg>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 22px;">
+      <div style="background: #0F0F0F; border: 1px solid #3F6BC4; border-radius: 0 0 0 26px; padding: 11px 12px 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: conic-gradient(#5B93FF 0 81%, rgba(232,228,218,0.12) 81%); mask: radial-gradient(farthest-side, transparent 60%, #000 62%); -webkit-mask: radial-gradient(farthest-side, transparent 60%, #000 62%);"></div>
+          <div style="min-width: 0;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.11em; color: #8C877C; font-weight: 500;">Retained</div>
+            <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: #5B93FF;">81<span style="font-size: 12px; color: #8C877C; font-weight: 400;">%</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="background: #0F0F0F; border: 1px solid #A8333B; border-radius: 0 0 0 26px; padding: 11px 12px 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 40 40" style="width: 40px; height: 40px; flex-shrink: 0; overflow: visible;">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#A8333B" stroke-width="1.4"></circle>
+            <path d="M20 10 V26 M14.5 20.5 L20 26.5 L25.5 20.5" fill="none" stroke="#FF5A62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div style="min-width: 0;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.11em; color: #8C877C; font-weight: 500;">Dropped</div>
+            <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: #FF5A62;">142</div>
+          </div>
+        </div>
+      </div>
+      <div style="background: #0F0F0F; border: 1px solid #A8901A; border-radius: 0 0 0 26px; padding: 11px 12px 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 40 40" style="width: 40px; height: 40px; flex-shrink: 0; overflow: visible;">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#A8901A" stroke-width="1.4"></circle>
+            <circle cx="14" cy="14" r="3" fill="#FFD600"></circle>
+            <circle cx="26" cy="14" r="3" fill="#FFD600"></circle>
+            <circle cx="14" cy="26" r="3" fill="#FFD600"></circle>
+            <circle cx="26" cy="26" r="3" fill="#FFD600"></circle>
+          </svg>
+          <div style="min-width: 0;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.11em; color: #8C877C; font-weight: 500;">Review</div>
+            <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: #FFD600;">4</div>
+          </div>
+        </div>
+      </div>
+      <div style="background: #0F0F0F; border: 1px solid #2A8C4A; border-radius: 0 0 0 26px; padding: 11px 12px 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 40 40" style="width: 40px; height: 40px; flex-shrink: 0; overflow: visible;">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#2A8C4A" stroke-width="1.4"></circle>
+            <path d="M12.5 20.5 L18 26 L28 14.5" fill="none" stroke="#3BD16F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div style="min-width: 0;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.11em; color: #8C877C; font-weight: 500;">Validated</div>
+            <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: #3BD16F;">77</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border: 1px solid #33312C; border-radius: 0 0 0 20px; padding: 12px 12px 14px; margin-bottom: 22px;">
+      <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 14px;">Counts — when four dots stop working</div>
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+
+        <div>
+          <div style="font-size: 10.5px; color: #8C877C; margin-bottom: 9px;">A — tally, grouped in fives. Countable at a glance, but the mark grows linearly and runs out of width past ~40.</div>
+          <div style="display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-end;">
+            <sc-for list="{{ countSets }}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; gap: 8px; align-items: center; min-height: 13px;">
+                  <sc-for list="{{ s.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="position: relative; display: flex; gap: 3px;">
+                      <sc-for list="{{ g.ticks }}" as="t" hint-placeholder-count="4">
+                        <div style="{{ tickStyle }}"></div>
+                      </sc-for>
+                      <sc-if value="{{ g.struck }}" hint-placeholder-val="{{ true }}">
+                        <div style="position: absolute; left: -3px; top: 5px; width: 26px; height: 2px; background: #FFD600; border-radius: 1px; transform: rotate(-24deg);"></div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="font-size: 9.5px; color: #8C877C; letter-spacing: 0.06em;">{{ s.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 10.5px; color: #8C877C; margin-bottom: 9px;">B — one ring per ten, the last one partial. The denominator is a fixed 10, so the arc is honest, and it stays compact into the hundreds.</div>
+          <div style="display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-end;">
+            <sc-for list="{{ countSets }}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; gap: 5px; align-items: center; min-height: 17px;">
+                  <sc-for list="{{ s.rings }}" as="r" hint-placeholder-count="3">
+                    <div style="{{ r.style }}"></div>
+                  </sc-for>
+                </div>
+                <div style="font-size: 9.5px; color: #8C877C; letter-spacing: 0.06em;">{{ s.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-bottom: 22px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500;">Sequence — the spine is an arc, not a rule</div>
+        <div style="display: flex; gap: 6px;">
+          <button onClick="{{ pickMid }}" style="{{ midBtn }}">Mid-to-mid</button>
+          <button onClick="{{ pickMidLeft }}" style="{{ midLeftBtn }}">Mid, inset</button>
+          <button onClick="{{ pickSingle }}" style="{{ singleBtn }}">Single bow</button>
+          <button onClick="{{ toggleHue }}" style="{{ hueBtn }}">Hued</button>
+        </div>
+      </div>
+      <div ref="{{ spineWrap }}" style="position: relative; padding-left: 46px;">
+        <svg viewBox="{{ spineViewBox }}" preserveAspectRatio="none" style="{{ spineStyle }}">
+          <defs>
+            <linearGradient id="spineHue" x1="0" y1="0" x2="0" y2="1">
+              <sc-for list="{{ spineStops }}" as="s" hint-placeholder-count="3">
+                <stop offset="{{ s.off }}" stop-color="{{ s.c }}"></stop>
+              </sc-for>
+            </linearGradient>
+          </defs>
+          <path d="{{ spinePath }}" fill="none" stroke="{{ spineStroke }}" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <div style="display: flex; align-items: flex-start; gap: 9px;">
+            <span data-spine-node="" style="width: 19px; height: 19px; flex-shrink: 0; margin-left: -32px; border-radius: 50%; position: relative; background: #0A0A0A; color: #5B93FF; border: 1px solid #5B93FF; display: grid; place-items: center; font-size: 9.5px; font-weight: 600;">1</span>
+            <div style="background: #0F0F0F; border: 1px solid #3F6BC4; border-radius: 0 0 0 20px; padding: 7px 11px 10px; flex: 1; min-width: 0;">
+              <div style="font-size: 12px; font-weight: 600; color: #F4F1E8;">Rules become sinusoids</div>
+              <div style="font-size: 11.5px; color: #A9A49A;">Dividers drop to a dim neutral — on black, a coloured rule would outshout the boxes.</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 9px;">
+            <span data-spine-node="" style="width: 19px; height: 19px; flex-shrink: 0; margin-left: -32px; border-radius: 50%; position: relative; background: #0A0A0A; color: #FFD600; border: 1px solid #FFD600; display: grid; place-items: center; font-size: 9.5px; font-weight: 600;">2</span>
+            <div style="background: #0F0F0F; border: 1px solid #A8901A; border-radius: 0 0 0 20px; padding: 7px 11px 10px; flex: 1; min-width: 0;">
+              <div style="font-size: 12px; font-weight: 600; color: #F4F1E8;">Bars become rings</div>
+              <div style="font-size: 11.5px; color: #A9A49A;">The arc keeps full chroma. Emissive colour on black is the one place to spend it.</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 9px;">
+            <span data-spine-node="" style="width: 19px; height: 19px; flex-shrink: 0; margin-left: -32px; border-radius: 50%; position: relative; background: #0A0A0A; color: #3BD16F; border: 1px solid #3BD16F; display: grid; place-items: center; font-size: 9.5px; font-weight: 600;">3</span>
+            <div style="background: #0F0F0F; border: 1px solid #2A8C4A; border-radius: 0 0 0 20px; padding: 7px 11px 10px; flex: 1; min-width: 0;">
+              <div style="font-size: 12px; font-weight: 600; color: #F4F1E8;">One corner sweeps</div>
+              <div style="font-size: 11.5px; color: #A9A49A;">Three corners stay sharp. Green marks the step that validated.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; margin-bottom: 9px; font-weight: 500;">Transcript — the line carries the speaker</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; gap: 7px; align-items: flex-start;">
+          <span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: #0A0A0A; color: #5B93FF; border: 1px solid #5B93FF; font-size: 8.5px; font-weight: 600;">{{ opInitials }}</span>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; min-width: 0;">
+            <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px;">
+              <span style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #5B93FF;">Operator</span>
+              <span style="font-size: 9.5px; color: #8C877C;">14:23</span>
+            </div>
+            <div style="width: fit-content; max-width: 100%; padding: 5px 11px 6px; border: 1px solid #3F6BC4; border-left: 3px solid #5B93FF; border-radius: 0 0 0 15px; background: #0E1017; color: #E8E4DA;">Does a curve still read as Bauhaus?</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; margin: 3px 0;">
+          <span style="flex: 1; height: 1px; background: #1F1E1B;"></span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #3BD16F;">
+            <svg viewBox="0 0 14 14" style="width: 11px; height: 11px;"><path d="M2.5 7.5 L5.5 10.5 L11.5 3.5" fill="none" stroke="#3BD16F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Validated · 14:24
+          </span>
+          <span style="flex: 1; height: 1px; background: #1F1E1B;"></span>
+        </div>
+
+        <div style="display: flex; flex-direction: row-reverse; gap: 7px; align-items: flex-start;">
+          <span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: #0A0A0A; color: #FFD600; border: 1px solid #FFD600; font-size: 8.5px; font-weight: 600;">{{ deskInitials }}</span>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; min-width: 0;">
+            <div style="display: flex; flex-direction: row-reverse; align-items: baseline; gap: 6px; margin-bottom: 2px;">
+              <span style="font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #FFD600;">Review Desk</span>
+              <span style="font-size: 9.5px; color: #8C877C;">14:23</span>
+            </div>
+            <div style="width: fit-content; max-width: 100%; padding: 5px 11px 6px; border: 1px solid #A8901A; border-right: 3px solid #FFD600; border-radius: 0 0 15px 0; background: #14110A; color: #E8E4DA;">Circle, square, triangle. You were only using one.</div>
+          </div>
+        </div>
+        <div style="{{ composerBox }}">
+          <textarea ref="{{ composerRef }}" rows="1" value="{{ msg }}" onInput="{{ onMsg }}" onFocus="{{ focusComposer }}" onBlur="{{ blurComposer }}" placeholder="Reply to the desk…" style="flex: 1; min-width: 0; resize: none; overflow-y: auto; padding: 0; font-family: inherit; font-size: 11.5px; line-height: 1.45; color: #E8E4DA; background: transparent; border: none; outline: none;"></textarea>
+          <sc-if value="{{ sendArmed }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ clearMsg }}" style="{{ sendBtn }}" style-hover="background: #5B93FF; color: #0A0A0A; border-radius: 11px 0 11px 0;">Send</button>
+          </sc-if>
+          <sc-if value="{{ sendIdle }}" hint-placeholder-val="{{ true }}">
+            <button style="{{ sendBtn }}">Send</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 22px; margin-bottom: 22px;">
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Badges — outline carries the hue, solid spends it</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px;">
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #5B93FF; border: 1px solid #3F6BC4; border-radius: 0 9px 0 9px;">Running</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #3BD16F; border: 1px solid #2A8C4A; border-radius: 0 9px 0 9px;">Valid</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #FFD600; border: 1px solid #A8901A; border-radius: 0 9px 0 9px;">Review</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #FF5A62; border: 1px solid #A8333B; border-radius: 0 9px 0 9px;">Dropped</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #8C877C; border: 1px solid #33312C; border-radius: 0 9px 0 9px;">Archived</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: #0A0A0A; background: #5B93FF; border-radius: 0 9px 0 9px;">Running</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: #0A0A0A; background: #3BD16F; border-radius: 0 9px 0 9px;">Valid</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: #0A0A0A; background: #FFD600; border-radius: 0 9px 0 9px;">Review</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: #0A0A0A; background: #FF5A62; border-radius: 0 9px 0 9px;">Dropped</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Alerts — the strip states the role, the box stays neutral</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="background: #0F0F0F; border: 1px solid #33312C; border-left: 3px solid #5B93FF; border-radius: 0 0 0 18px; padding: 8px 12px 10px;">
+            <div style="font-size: 12px; font-weight: 600; color: #5B93FF;">Sweep queued</div>
+            <div style="font-size: 11.5px; color: #A9A49A;">Four configurations will run once the current pass finishes.</div>
+          </div>
+          <div style="background: #0F0F0F; border: 1px solid #33312C; border-left: 3px solid #3BD16F; border-radius: 0 0 0 18px; padding: 8px 12px 10px;">
+            <div style="font-size: 12px; font-weight: 600; color: #3BD16F;">Contrast passes</div>
+            <div style="font-size: 11.5px; color: #A9A49A;">Every text pair clears 4.5:1 against the near-black ground.</div>
+          </div>
+          <div style="background: #0F0F0F; border: 1px solid #33312C; border-left: 3px solid #FFD600; border-radius: 0 0 0 18px; padding: 8px 12px 10px;">
+            <div style="font-size: 12px; font-weight: 600; color: #FFD600;">Four items need review</div>
+            <div style="font-size: 11.5px; color: #A9A49A;">Held back because the denominator could not be resolved.</div>
+          </div>
+          <div style="background: #0F0F0F; border: 1px solid #33312C; border-left: 3px solid #FF5A62; border-radius: 0 0 0 18px; padding: 8px 12px 10px;">
+            <div style="font-size: 12px; font-weight: 600; color: #FF5A62;">142 rows dropped</div>
+            <div style="font-size: 11.5px; color: #A9A49A;">Schema mismatch on the third column. Nothing was written.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Form controls — focus lifts the line to its hue</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
+          <div>
+            <label style="display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #8C877C; margin-bottom: 5px;">Run label</label>
+            <input type="text" placeholder="sweep-014" style="width: 100%; padding: 7px 10px; font-family: inherit; font-size: 11.5px; color: #E8E4DA; background: #0F0F0F; border: 1px solid #33312C; border-radius: 0 7px 0 7px; outline: none; transition: border-color 220ms ease, background-color 220ms ease;" style-focus="border-color: #5B93FF; background: #0E1017;" />
+            <div style="margin-top: 5px; font-size: 10.5px; color: #8C877C;">Lowercase, no spaces.</div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #8C877C; margin-bottom: 5px;">Seeds</label>
+            <input type="text" value="0, 1, 2, four" style="width: 100%; padding: 7px 10px; font-family: inherit; font-size: 11.5px; color: #E8E4DA; background: #150E0F; border: 1px solid #FF5A62; border-radius: 0 7px 0 7px; outline: none;" />
+            <div style="margin-top: 5px; font-size: 10.5px; color: #FF5A62;">“four” is not an integer.</div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #8C877C; margin-bottom: 5px;">Strategy</label>
+            <div style="position: relative;" onMouseLeave="{{ closeSel }}">
+              <button onClick="{{ toggleSel }}" style="{{ selBtn }}">
+                <span>{{ strategy }}</span>
+                <svg viewBox="0 0 10 6" style="{{ selCaret }}"><path d="M1 1 L5 5 L9 1" fill="none" stroke="#8C877C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+              <div style="{{ selPanel }}">
+                <sc-for list="{{ strategies }}" as="o" hint-placeholder-count="3">
+                  <button onClick="{{ o.pick }}" onMouseEnter="{{ o.enter }}" onMouseLeave="{{ o.leave }}" style="{{ o.style }}">
+                    <span>{{ o.name }}</span>
+                    <sc-if value="{{ o.current }}" hint-placeholder-val="{{ true }}">
+                      <span style="width: 5px; height: 5px; border-radius: 50%; background: #5B93FF; flex-shrink: 0;"></span>
+                    </sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; color: #8C877C; margin-bottom: 5px;">Notes</label>
+            <textarea rows="2" placeholder="What changed since the last pass?" style="width: 100%; resize: none; padding: 7px 10px; font-family: inherit; font-size: 11.5px; line-height: 1.45; color: #E8E4DA; background: #0F0F0F; border: 1px solid #33312C; border-radius: 0 7px 0 7px; outline: none; transition: border-color 220ms ease;" style-focus="border-color: #5B93FF;"></textarea>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px;">
+          <div onClick="{{ toggleRetain }}" style="display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: #E8E4DA; cursor: pointer;">
+            <span style="{{ retainBox }}"><svg viewBox="0 0 12 12" style="{{ retainTick }}"><path d="M2 6.4 L4.8 9.2 L10 3.2" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Retain intermediates</div>
+          <div onClick="{{ toggleNotify }}" style="display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: #E8E4DA; cursor: pointer;">
+            <span style="{{ notifyBox }}"><svg viewBox="0 0 12 12" style="{{ notifyTick }}"><path d="M2 6.4 L4.8 9.2 L10 3.2" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Notify on drop</div>
+          <div onClick="{{ pickValidate }}" style="display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: #E8E4DA; cursor: pointer;">
+            <span style="{{ validateRing }}"><span style="{{ validateDot }}"></span></span>Validate first</div>
+          <div onClick="{{ pickWrite }}" style="display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: #E8E4DA; cursor: pointer;">
+            <span style="{{ writeRing }}"><span style="{{ writeDot }}"></span></span>Write immediately</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Table — every cell is data</div>
+        <div style="border: 1px solid #33312C; border-radius: 0 0 0 20px; overflow: hidden;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 11.5px;">
+            <thead>
+              <tr>
+                <th style="{{ thStyle }}"><button onClick="{{ sortRun }}" style="{{ thRun }}">Run<svg viewBox="0 0 10 6" style="{{ caretRun }}"><path d="M1 5 L5 1 L9 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></th>
+                <th style="{{ thStyle }}"><button onClick="{{ sortState }}" style="{{ thState }}">State<svg viewBox="0 0 10 6" style="{{ caretState }}"><path d="M1 5 L5 1 L9 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></th>
+                <th style="{{ thStyle }}"><button onClick="{{ sortRetained }}" style="{{ thRetained }}">Retained<svg viewBox="0 0 10 6" style="{{ caretRetained }}"><path d="M1 5 L5 1 L9 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></th>
+                <th style="{{ thStyle }}"><button onClick="{{ sortDelta }}" style="{{ thDelta }}">Δ<svg viewBox="0 0 10 6" style="{{ caretDelta }}"><path d="M1 5 L5 1 L9 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ tableRows }}" as="r" hint-placeholder-count="3">
+                <tr style="transition: background-color 180ms ease;" style-hover="background: #141414;">
+                  <td style="{{ r.td }}">{{ r.run }}</td>
+                  <td style="{{ r.td }}"><span style="{{ r.badgeStyle }}">{{ r.badgeLabel }}</span></td>
+                  <td style="{{ r.tdNum }}">{{ r.retained }}</td>
+                  <td style="{{ r.tdDelta }}">{{ r.delta }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Tabs and segmented control</div>
+        <div style="display: flex; gap: 18px; border-bottom: 1px solid #1F1E1B; margin-bottom: 11px;">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+            <button onClick="{{ t.pick }}" style="{{ t.style }}" style-hover="color: #E8E4DA;">{{ t.name }}</button>
+          </sc-for>
+        </div>
+        <p style="margin: 0 0 14px; font-size: 11.5px; color: #A9A49A; max-width: 62ch;">{{ tabBody }}</p>
+        <div style="display: inline-flex; border: 1px solid #33312C; border-radius: 0 11px 0 11px; overflow: hidden;">
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="3">
+            <button onClick="{{ s.pick }}" style="{{ s.style }}" style-hover="color: #F4F1E8;">{{ s.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Accordion — the open row takes a blue spine</div>
+        <div style="border: 1px solid #33312C; border-radius: 0 0 0 20px; overflow: hidden;">
+          <sc-for list="{{ accRows }}" as="a" hint-placeholder-count="3">
+            <div style="{{ a.row }}">
+              <button onClick="{{ a.toggle }}" style="{{ a.head }}" style-hover="color: #F4F1E8;">
+                <span>{{ a.title }}</span>
+                <svg viewBox="0 0 10 6" style="{{ a.caret }}"><path d="M1 1 L5 5 L9 1" fill="none" stroke="#8C877C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+              <div style="{{ a.panel }}">{{ a.body }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Chips, avatars, dropzone</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 14px; min-height: 21px;">
+          <sc-for list="{{ chipList }}" as="c" hint-placeholder-count="4">
+            <span style="{{ c.style }}">{{ c.name }}<button onClick="{{ c.remove }}" style="{{ c.x }}" style-hover="background: #1F1E1B;">×</button></span>
+          </sc-for>
+          <sc-if value="{{ chipsEmpty }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ resetChips }}" style="padding: 3px 9px; font-family: inherit; font-size: 10.5px; color: #8C877C; background: transparent; border: 1px dashed #33312C; border-radius: 0 9px 0 9px; cursor: pointer;" style-hover="color: #E8E4DA; border-color: #8C877C;">Restore all</button>
+          </sc-if>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <div style="display: flex;">
+            <span style="width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #0A0A0A; color: #5B93FF; border: 1px solid #5B93FF; font-size: 10px; font-weight: 600;">OP</span>
+            <span style="width: 26px; height: 26px; margin-left: -7px; border-radius: 50%; display: grid; place-items: center; background: #0A0A0A; color: #FF5A62; border: 1px solid #FF5A62; font-size: 10px; font-weight: 600;">SY</span>
+            <span style="width: 26px; height: 26px; margin-left: -7px; border-radius: 50%; display: grid; place-items: center; background: #0A0A0A; color: #FFD600; border: 1px solid #FFD600; font-size: 10px; font-weight: 600;">RV</span>
+            <span style="width: 26px; height: 26px; margin-left: -7px; border-radius: 50%; display: grid; place-items: center; background: #0A0A0A; color: #8C877C; border: 1px solid #33312C; font-size: 10px; font-weight: 600;">+3</span>
+          </div>
+          <span style="font-size: 10.5px; color: #8C877C;">Four seats, one overflow mark.</span>
+        </div>
+        <div onMouseEnter="{{ dragOn }}" onMouseLeave="{{ dragOff }}" style="{{ dropStyle }}">
+          <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><path d="M12 16 V5 M7.5 9.5 L12 5 L16.5 9.5" fill="none" stroke="#5B93FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 18 H20" fill="none" stroke="#33312C" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <div style="font-size: 11.5px; color: #E8E4DA;">Drop a run manifest</div>
+          <div style="font-size: 10.5px; color: #8C877C;">JSON or CSV, up to 20 MB</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Toast and dialog</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <button onClick="{{ showToast }}" style="padding: 6px 14px; font-family: inherit; font-size: 11px; font-weight: 600; color: #0A0A0A; background: #3BD16F; border: 1px solid #3BD16F; border-radius: 0 12px 0 12px; cursor: pointer; transition: transform 280ms cubic-bezier(.37,0,.16,1), border-radius 280ms cubic-bezier(.37,0,.16,1);" style-hover="transform: translateY(-2px); border-radius: 12px 0 12px 0;">Show toast</button>
+          <button onClick="{{ openModal }}" style="padding: 6px 14px; font-family: inherit; font-size: 11px; font-weight: 600; color: #5B93FF; background: transparent; border: 1px solid #5B93FF; border-radius: 0 12px 0 12px; cursor: pointer; transition: background-color 240ms ease, color 240ms ease, border-radius 280ms cubic-bezier(.37,0,.16,1);" style-hover="background: #5B93FF; color: #0A0A0A; border-radius: 12px 0 12px 0;">Open dialog</button>
+        </div>
+        <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ true }}">
+         <div style="{{ toastAnim }}">
+          <div style="display: inline-flex; align-items: flex-start; gap: 10px; max-width: 340px; padding: 9px 11px; background: #0B1210; border: 1px solid #2A8C4A; border-left: 3px solid #3BD16F; border-radius: 0 0 0 16px; animation: stripIn 420ms cubic-bezier(.37,0,.16,1) both;">
+            <svg viewBox="0 0 16 16" style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px;"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#3BD16F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div style="min-width: 0;">
+              <div style="font-size: 11.5px; font-weight: 600; color: #3BD16F;">Manifest accepted</div>
+              <div style="font-size: 10.5px; color: #A9A49A;">77 rows validated, 0 dropped.</div>
+            </div>
+            <button onClick="{{ dismissToast }}" style="flex-shrink: 0; width: 16px; height: 16px; display: grid; place-items: center; border: none; background: transparent; color: #8C877C; font-family: inherit; font-size: 12px; line-height: 1; cursor: pointer; transition: color 160ms ease;" style-hover="color: #E8E4DA;">×</button>
+          </div>
+         </div>
+        </sc-if>
+        <div style="position: relative; margin-top: 12px; border: 1px solid #1F1E1B; border-radius: 0 0 0 20px; min-height: 148px; overflow: hidden;">
+          <div style="padding: 11px 12px; font-size: 10.5px; color: #8C877C;">Dialog demo frame — the overlay is scoped to this box rather than the page.</div>
+          <sc-if value="{{ modalOn }}" hint-placeholder-val="{{ true }}">
+            <div style="position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; background: rgba(10,10,10,0.82);">
+              <div style="width: 100%; max-width: 320px; background: #0F0F0F; border: 1px solid #A8333B; border-radius: 0 0 0 22px; overflow: hidden;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #1F1E1B;">
+                  <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; color: #FF5A62;">Discard run</span>
+                  <button onClick="{{ closeModal }}" style="width: 18px; height: 18px; display: grid; place-items: center; border: none; background: transparent; color: #8C877C; font-family: inherit; font-size: 13px; line-height: 1; cursor: pointer; transition: color 160ms ease;" style-hover="color: #E8E4DA;">×</button>
+                </div>
+                <div style="padding: 11px 12px 13px;">
+                  <p style="margin: 0 0 12px; font-size: 11.5px; color: #A9A49A;">sweep-014 has 142 unwritten rows. Discarding drops them permanently.</p>
+                  <div style="display: flex; gap: 9px; align-items: center;">
+                    <button onClick="{{ closeModal }}" onMouseEnter="{{ enterM6 }}" onMouseLeave="{{ leaveM6 }}" style="{{ m6Btn }}"><span style="{{ m6Dot }}"></span><span>Discard</span></button>
+                    <button onClick="{{ closeModal }}" style="padding: 6px 4px; font-family: inherit; font-size: 11px; color: #8C877C; background: transparent; border: none; border-bottom: 1px solid #33312C; cursor: pointer; transition: color 240ms ease, border-color 240ms ease;" style-hover="color: #3BD16F; border-color: #3BD16F;">Keep</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Progress — continuous and stepped</div>
+        <div style="display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px;">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 62px; flex-shrink: 0; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #8C877C;">{{ b.label }}</span>
+              <span style="display: block; flex: 1; height: 5px; background: #1F1E1B; border-radius: 2px; overflow: hidden;"><span style="{{ b.width }}"></span></span>
+              <span style="width: 32px; flex-shrink: 0; text-align: right; font-size: 10.5px; font-variant-numeric: tabular-nums; color: #A9A49A;">{{ b.pct }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="width: 62px; flex-shrink: 0; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #8C877C;">Stage</span>
+          <span style="flex: 1; display: flex; gap: 3px;">
+            <sc-for list="{{ steps }}" as="s" hint-placeholder-count="8">
+              <span style="{{ s.style }}"></span>
+            </sc-for>
+          </span>
+          <span style="width: 32px; flex-shrink: 0; text-align: right; font-size: 10.5px; font-variant-numeric: tabular-nums; color: #3BD16F;">5/8</span>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #1F1E1B; display: flex; flex-direction: column; gap: 11px;">
+          <div style="font-size: 10.5px; color: #8C877C;">Live — start the continuous fill, or step the stage with the arrows.</div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button onClick="{{ toggleRunClick }}" style="{{ runBtn }}" style-hover="background: #141414;">{{ runLabel }}</button>
+            <span style="display: block; flex: 1; height: 5px; background: #1F1E1B; border-radius: 2px; overflow: hidden;"><span style="{{ runFill }}"></span></span>
+            <span style="{{ runPctStyle }}">{{ runPctLabel }}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="display: flex; gap: 4px; flex-shrink: 0;">
+              <button onClick="{{ stepBack }}" style="{{ arrowStyle }}" style-hover="color: #E8E4DA; border-color: #8C877C;">◀</button>
+              <button onClick="{{ stepFwd }}" style="{{ arrowStyle }}" style-hover="color: #E8E4DA; border-color: #8C877C;">▶</button>
+            </div>
+            <span style="flex: 1; display: flex; gap: 3px;">
+              <sc-for list="{{ stageDots }}" as="d" hint-placeholder-count="8">
+                <span style="{{ d.style }}"></span>
+              </sc-for>
+            </span>
+            <span style="{{ stageLabelStyle }}">{{ stageLabel }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Navigation, breadcrumb, keys</div>
+        <div style="display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; font-size: 11px;">
+          <a href="#1a" style="color: #8C877C; text-decoration: none; border-bottom: 1px solid transparent; transition: color 180ms ease, border-color 180ms ease;" style-hover="color: #5B93FF; border-color: #3F6BC4;">Lab</a>
+          <span style="color: #33312C;">/</span>
+          <a href="#1a" style="color: #8C877C; text-decoration: none; border-bottom: 1px solid transparent; transition: color 180ms ease, border-color 180ms ease;" style-hover="color: #5B93FF; border-color: #3F6BC4;">Sweeps</a>
+          <span style="color: #33312C;">/</span>
+          <span style="color: #E8E4DA;">sweep-014</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-items: start;">
+          <div style="border: 1px solid #33312C; border-radius: 0 0 0 18px; overflow: hidden;">
+            <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+              <button onClick="{{ n.pick }}" style="{{ n.style }}" style-hover="background: #141414; color: #F4F1E8;">
+                <span>{{ n.name }}</span>
+                <sc-if value="{{ n.on }}" hint-placeholder-val="{{ false }}">
+                  <span style="width: 5px; height: 5px; border-radius: 50%; background: #5B93FF; flex-shrink: 0;"></span>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <div style="display: flex; align-items: center; gap: 7px; font-size: 11px; color: #A9A49A;">
+              <span style="display: inline-grid; place-items: center; min-width: 20px; padding: 2px 6px; font-size: 10px; color: #E8E4DA; background: #141414; border: 1px solid #33312C; border-bottom-width: 2px; border-radius: 3px;">⌘</span>
+              <span style="display: inline-grid; place-items: center; min-width: 20px; padding: 2px 6px; font-size: 10px; color: #E8E4DA; background: #141414; border: 1px solid #33312C; border-bottom-width: 2px; border-radius: 3px;">↵</span>
+              <span>run the sweep</span>
+            </div>
+            <div onMouseEnter="{{ showTip }}" onMouseLeave="{{ hideTip }}" style="position: relative; align-self: flex-start;">
+              <span style="font-size: 11px; color: #5B93FF; border-bottom: 1px dashed #3F6BC4; cursor: help;">What counts as retained?</span>
+              <sc-if value="{{ tipOn }}" hint-placeholder-val="{{ false }}">
+                <span style="position: absolute; left: 0; bottom: calc(100% + 7px); z-index: 4; width: max-content; max-width: 210px; padding: 6px 9px; font-size: 10.5px; line-height: 1.4; color: #E8E4DA; background: #0E1017; border: 1px solid #3F6BC4; border-radius: 0 0 0 12px;">A row survives every filter in the pass and is written to the output manifest.</span>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Switches, overflow menu, file tree</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <sc-for list="{{ switches }}" as="sw" hint-placeholder-count="2">
+              <div onClick="{{ sw.toggle }}" style="display: flex; align-items: center; gap: 9px; cursor: pointer;">
+                <span style="{{ sw.track }}"><span style="{{ sw.knob }}"></span></span>
+                <span style="flex: 1; min-width: 0; font-size: 11.5px; color: #E8E4DA;">{{ sw.label }}</span>
+                <span style="{{ sw.stateStyle }}">{{ sw.stateLabel }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div onMouseLeave="{{ closeMenu }}" style="position: relative; align-self: start;">
+            <button onClick="{{ toggleMenu }}" style="{{ menuBtn }}" style-hover="border-color: #8C877C; color: #E8E4DA;">
+              <svg viewBox="0 0 14 14" style="width: 13px; height: 13px;"><circle cx="7" cy="3" r="1.3" fill="currentColor"></circle><circle cx="7" cy="7" r="1.3" fill="currentColor"></circle><circle cx="7" cy="11" r="1.3" fill="currentColor"></circle></svg>
+            </button>
+            <div style="{{ menuPanel }}">
+              <sc-for list="{{ menuGroups }}" as="g" hint-placeholder-count="2">
+                <div>
+                  <sc-if value="{{ g.isFirst }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+                  <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="2">
+                    <button onClick="{{ i.pick }}" onMouseEnter="{{ i.enter }}" onMouseLeave="{{ i.leave }}" style="{{ i.style }}">
+                      <span>{{ i.name }}</span>
+                      <span style="{{ i.keyStyle }}">{{ i.keys }}</span>
+                    </button>
+                  </sc-for>
+                  <span style="{{ g.divider }}"></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="border: 1px solid #33312C; border-radius: 0 0 0 18px; overflow: hidden;">
+            <sc-for list="{{ treeNodes }}" as="t" hint-placeholder-count="2">
+              <div>
+                <button onClick="{{ t.toggle }}" style="{{ t.head }}" style-hover="color: #F4F1E8;">
+                  <svg viewBox="0 0 8 6" style="{{ t.caret }}"><path d="M1 1 L5 3 L1 5" fill="none" stroke="#8C877C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span style="{{ t.dot }}"></span>
+                  <span>{{ t.label }}</span>
+                </button>
+                <div style="{{ t.panel }}">
+                  <sc-for list="{{ t.children }}" as="c" hint-placeholder-count="3">
+                    <button style="{{ c.style }}" style-hover="color: #E8E4DA; border-color: #8C877C;">{{ c.name }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Banner — full-width, one hue</div>
+        <sc-if value="{{ bannerOn }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px; background: #14110A; border: 1px solid #A8901A; border-left: 3px solid #FFD600; border-radius: 0 0 0 18px;">
+            <svg viewBox="0 0 16 16" style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px;"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#FFD600" stroke-width="1.5"></circle><path d="M8 4.6 V8.8" stroke="#FFD600" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="11.2" r="0.9" fill="#FFD600"></circle></svg>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 11.5px; font-weight: 600; color: #FFD600;">Four runs are awaiting review</div>
+              <div style="font-size: 11px; color: #A9A49A;">They will expire in 48 hours unless validated or archived.</div>
+            </div>
+            <button style="flex-shrink: 0; padding: 4px 11px; font-family: inherit; font-size: 10.5px; color: #FFD600; background: transparent; border: 1px solid #A8901A; border-radius: 0 9px 0 9px; cursor: pointer; transition: background-color 220ms ease, color 220ms ease, border-radius 260ms cubic-bezier(.37,0,.16,1);" style-hover="background: #FFD600; color: #0A0A0A; border-color: #FFD600; border-radius: 9px 0 9px 0;">Review</button>
+            <button onClick="{{ dismissBanner }}" style="flex-shrink: 0; width: 17px; height: 17px; display: grid; place-items: center; background: transparent; border: none; color: #8C877C; font-family: inherit; font-size: 12px; line-height: 1; cursor: pointer; transition: color 160ms ease;" style-hover="color: #E8E4DA;">×</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ bannerOn }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Slider, stepper, search</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; align-items: start;">
+          <div>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px;">
+              <span style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #8C877C;">Threshold</span>
+              <span style="font-size: 11.5px; font-variant-numeric: tabular-nums; color: #5B93FF;">{{ sliderVal }}</span>
+            </div>
+            <div ref="{{ trackRef }}" onMouseDown="{{ onTrackDown }}" style="position: relative; height: 15px; display: flex; align-items: center; cursor: pointer;">
+              <span style="display: block; width: 100%; height: 5px; background: #1F1E1B; border-radius: 2px; overflow: hidden;"><span style="{{ sliderFill }}"></span></span>
+              <span style="{{ sliderKnob }}" style-hover="border-radius: 6px 0 6px 0;"></span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #8C877C; margin-bottom: 9px;">Parallel workers</div>
+            <div style="display: inline-flex; align-items: stretch; border: 1px solid #33312C; border-radius: 0 11px 0 11px; overflow: hidden;">
+              <button onClick="{{ dec }}" style="{{ decStyle }}" style-hover="color: #E8E4DA; background: #141414;">−</button>
+              <span style="min-width: 40px; display: grid; place-items: center; padding: 5px 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; color: #E8E4DA;">{{ countVal }}</span>
+              <button onClick="{{ inc }}" style="{{ incStyle }}" style-hover="color: #E8E4DA; background: #141414;">+</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #8C877C; margin-bottom: 9px;">Filter runs</div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 6px 9px; background: #0F0F0F; border: 1px solid #33312C; border-radius: 0 7px 0 7px;">
+              <svg viewBox="0 0 16 16" style="width: 13px; height: 13px; flex-shrink: 0;"><circle cx="7" cy="7" r="4.5" fill="none" stroke="#8C877C" stroke-width="1.4"></circle><path d="M10.5 10.5 L14 14" fill="none" stroke="#8C877C" stroke-width="1.4" stroke-linecap="round"></path></svg>
+              <input type="text" value="{{ searchVal }}" onInput="{{ onSearch }}" placeholder="sweep-0…" style="flex: 1; min-width: 0; padding: 0; font-family: inherit; font-size: 11.5px; color: #E8E4DA; background: transparent; border: none; outline: none;" />
+              <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ clearSearch }}" style="flex-shrink: 0; width: 15px; height: 15px; display: grid; place-items: center; background: transparent; border: none; color: #8C877C; font-family: inherit; font-size: 11px; line-height: 1; cursor: pointer; transition: color 160ms ease;" style-hover="color: #FF5A62;">×</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Split button, pagination, date</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+          <div onMouseLeave="{{ closeSplit }}" style="position: relative;">
+            <div style="display: inline-flex; align-items: stretch;">
+              <button style="padding: 6px 14px; font-family: inherit; font-size: 11px; font-weight: 600; color: #5B93FF; background: transparent; border: 1px solid #5B93FF; border-right: none; border-radius: 0 0 0 12px; cursor: pointer; transition: background-color 220ms ease, color 220ms ease;" style-hover="background: #5B93FF; color: #0A0A0A;">Run sweep</button>
+              <button onClick="{{ toggleSplit }}" style="width: 26px; display: grid; place-items: center; background: transparent; border: 1px solid #5B93FF; border-radius: 0 12px 0 0; cursor: pointer; transition: background-color 220ms ease;" style-hover="background: #0E1017;">
+                <svg viewBox="0 0 10 6" style="width: 9px; height: 6px;"><path d="M1 1 L5 5 L9 1" fill="none" stroke="#5B93FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+            </div>
+            <div style="{{ splitMenu }}">
+              <sc-for list="{{ splitItems }}" as="i" hint-placeholder-count="3">
+                <button onClick="{{ i.pick }}" style="{{ i.style }}" style-hover="background: #161616; color: #5B93FF;">{{ i.name }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+              <button onClick="{{ prevPage }}" style="{{ arrowStyle }}" style-hover="color: #E8E4DA; border-color: #8C877C;">◀</button>
+              <sc-for list="{{ pages }}" as="p" hint-placeholder-count="5">
+                <sc-if value="{{ p.isPage }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ p.pick }}" style="{{ p.style }}" style-hover="color: #E8E4DA; border-color: #8C877C;">{{ p.label }}</button>
+                </sc-if>
+                <sc-if value="{{ p.isGap }}" hint-placeholder-val="{{ false }}">
+                  <span style="{{ p.gapStyle }}">{{ p.label }}</span>
+                </sc-if>
+              </sc-for>
+              <button onClick="{{ nextPage }}" style="{{ arrowStyle }}" style-hover="color: #E8E4DA; border-color: #8C877C;">▶</button>
+            </div>
+            <div style="font-size: 10.5px; color: #8C877C;">{{ pageLabel }}</div>
+          </div>
+
+          <div style="border: 1px solid #33312C; border-radius: 0 0 0 18px; padding: 10px 11px 12px; width: 210px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #E8E4DA; font-weight: 600;">September 2026</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px;">
+              <sc-for list="{{ weekHeads }}" as="w" hint-placeholder-count="7">
+                <span style="display: grid; place-items: center; height: 18px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #8C877C;">{{ w.label }}</span>
+              </sc-for>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;">
+              <sc-for list="{{ dayCells }}" as="d" hint-placeholder-count="32">
+                <sc-if value="{{ d.isDay }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ d.pick }}" style="{{ d.style }}" style-hover="background: #161616;">{{ d.label }}</button>
+                </sc-if>
+                <sc-if value="{{ d.isBlank }}" hint-placeholder-val="{{ false }}">
+                  <span style="height: 24px; display: block;"></span>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Activity — three indeterminate states</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+
+          <div style="display: flex; flex-direction: column; gap: 9px; align-items: center;">
+            <div style="position: relative; width: 38px; height: 38px;">
+              <svg viewBox="0 0 38 38" style="position: absolute; inset: 0; width: 38px; height: 38px; animation: ringSpin 1600ms linear infinite;">
+                <circle cx="19" cy="19" r="17" fill="none" stroke="#5B93FF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="40 67"></circle>
+              </svg>
+              <svg viewBox="0 0 38 38" style="position: absolute; inset: 0; width: 38px; height: 38px; animation: ringSpinRev 1100ms linear infinite;">
+                <circle cx="19" cy="19" r="10.5" fill="none" stroke="#3F6BC4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="22 44"></circle>
+              </svg>
+            </div>
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #5B93FF;">Running</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 7px; height: 38px;">
+              <span style="width: 11px; height: 9.5px; background: #FFD600; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); animation: triWave 900ms ease-in-out infinite;"></span>
+              <span style="width: 11px; height: 9.5px; background: #FFD600; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); animation: triWave 900ms ease-in-out 150ms infinite;"></span>
+              <span style="width: 11px; height: 9.5px; background: #FFD600; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); animation: triWave 900ms ease-in-out 300ms infinite;"></span>
+            </div>
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #FFD600;">Reviewing</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px; align-items: center;">
+            <div style="display: grid; place-items: center; width: 38px; height: 38px;">
+              <span style="width: 13px; height: 13px; border-radius: 50%; background: #FF5A62; animation: dotPulse 1200ms ease-in-out infinite;"></span>
+            </div>
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #FF5A62;">Blocked</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #8C877C; font-weight: 500; margin-bottom: 10px;">Loading and empty</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
+          <div style="border: 1px solid #33312C; border-radius: 0 0 0 18px; padding: 11px 12px 13px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 11px;">
+              <span style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid #1F1E1B; flex-shrink: 0; animation: skel 1400ms ease-in-out infinite;"></span>
+              <span style="flex: 1; height: 9px; background: #1F1E1B; border-radius: 2px; animation: skel 1400ms ease-in-out 120ms infinite;"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <span style="height: 7px; background: #1F1E1B; border-radius: 2px; animation: skel 1400ms ease-in-out 240ms infinite;"></span>
+              <span style="height: 7px; width: 78%; background: #1F1E1B; border-radius: 2px; animation: skel 1400ms ease-in-out 360ms infinite;"></span>
+              <span style="height: 7px; width: 54%; background: #1F1E1B; border-radius: 2px; animation: skel 1400ms ease-in-out 480ms infinite;"></span>
+            </div>
+          </div>
+          <div style="display: grid; place-items: center; gap: 7px; text-align: center; border: 1px solid #1F1E1B; border-radius: 0 0 0 18px; padding: 18px 16px 20px;">
+            <svg viewBox="0 0 40 40" style="width: 34px; height: 34px;">
+              <circle cx="20" cy="20" r="18" fill="none" stroke="#33312C" stroke-width="1.4" stroke-dasharray="4 5"></circle>
+              <path d="M13 20 H27" fill="none" stroke="#8C877C" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <div style="font-size: 11.5px; color: #E8E4DA;">No sweeps yet</div>
+            <div style="font-size: 10.5px; color: #8C877C; max-width: 30ch;">Drop a manifest or start one from a previous run.</div>
+            <button style="margin-top: 3px; padding: 5px 13px; font-family: inherit; font-size: 11px; font-weight: 600; color: #5B93FF; background: transparent; border: 1px solid #5B93FF; border-radius: 0 11px 0 11px; cursor: pointer; transition: background-color 240ms ease, color 240ms ease, border-radius 280ms cubic-bezier(.37,0,.16,1);" style-hover="background: #5B93FF; color: #0A0A0A; border-radius: 11px 0 11px 0;">New sweep</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="border: 1px solid #33312C; border-radius: 0 0 0 26px; overflow: hidden;">
+      <div style="padding: 6px 11px; border-bottom: 1px solid #33312C; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; display: flex; justify-content: space-between; color: #F4F1E8;"><span>Bezier chords</span><span style="color: #8C877C;">the source</span></div>
+      <div style="height: 108px; background-color: #0A0A0A; background-image: radial-gradient(circle at 50% 50%, transparent 34%, rgba(91,147,255,0.30) 35%, transparent 36%), radial-gradient(circle at 50% 50%, transparent 24%, rgba(255,90,98,0.28) 25%, transparent 26%), radial-gradient(circle at 50% 50%, transparent 14%, rgba(255,214,0,0.32) 15%, transparent 16%);"></div>
+    </div>
+
+    <p style="margin: 16px 0 0; font-size: 11.5px; color: #8C877C; max-width: 60ch; text-wrap: pretty;">Type is Space Grotesk throughout — the geometric grotesque holds the circle-and-square logic without the theme reading as a terminal. Borders are 1px hue, surfaces #0F0F0F, geometry untouched from the light original.</p>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 760, &quot;height&quot;: 1080}, &quot;spine&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;mid&quot;, &quot;midLeft&quot;, &quot;single&quot;], &quot;default&quot;: &quot;mid&quot;, &quot;tsType&quot;: &quot;'mid' | 'midLeft' | 'single'&quot;, &quot;section&quot;: &quot;Sequence&quot;}, &quot;spineHued&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sequence&quot;}}">
+class Component extends DCLogic {
+  state = {
+    d5: false, d6: false, spineTop: 0, spineH: 0, centers: [], spine: null,
+    retain: true, notify: false, mode: "validate",
+    selOpen: false, strategy: "Grid", selHover: null,
+    sortKey: "run", sortDir: "asc",
+    tab: "Overview", acc: "Chroma", seg: "Runs", toast: true, modal: false,
+    chips: ["blue", "red", "yellow", "green"], drag: false,
+    msg: "", composerFocus: false,
+    tip: false, nav: "Sweeps",
+    runPct: 0, runActive: false, stage: 3,
+    slider: 42, count: 8, page: 2, day: 12, splitOpen: false, search: "",
+    theme: true, live: false, menuOpen: false, menuHover: null,
+    treeOpen: { inputs: true, outputs: false }, banner: true
+  };
+
+  setSliderFrom = (clientX) => {
+    if (!this._track) return;
+    const r = this._track.getBoundingClientRect();
+    const pct = Math.round(((clientX - r.left) / r.width) * 100);
+    this.setState({ slider: Math.max(0, Math.min(100, pct)) });
+  };
+
+  onDragMove = (e) => this.setSliderFrom(e.clientX);
+  onDragEnd = () => {
+    this.setState({ dragging: false });
+    document.removeEventListener("mousemove", this.onDragMove);
+    document.removeEventListener("mouseup", this.onDragEnd);
+  };
+  startDrag = (e) => {
+    this.setState({ dragging: true });
+    this.setSliderFrom(e.clientX);
+    document.addEventListener("mousemove", this.onDragMove);
+    document.addEventListener("mouseup", this.onDragEnd);
+  };
+
+  // Retriggerable one-shot: clearing the key unmounts the animation so the
+  // next click replays it even mid-flight.
+  bump = (key, fn) => () => {
+    fn();
+    this.setState({ [key]: false });
+    clearTimeout(this["_b" + key]);
+    setTimeout(() => this.setState({ [key]: true }), 0);
+    this["_b" + key] = setTimeout(() => this.setState({ [key]: false }), 240);
+  };
+
+  // Whole-bar hue: the fill is one colour that travels yellow → green,
+  // rather than a gradient inside the bar.
+  static mix(a, b, t) {
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [r1, g1, b1] = p(a), [r2, g2, b2] = p(b);
+    const c = (x, y) => Math.round(x + (y - x) * Math.max(0, Math.min(1, t)));
+    return `rgb(${c(r1, r2)}, ${c(g1, g2)}, ${c(b1, b2)})`;
+  }
+
+  tickRun = () => {
+    this.setState((s) => {
+      const next = Math.min(s.runPct + 2, 100);
+      if (next === 100) clearInterval(this._runT);
+      return { runPct: next, runActive: next < 100 };
+    });
+  };
+
+  toggleRun = () => {
+    clearInterval(this._runT);
+    if (this.state.runActive) { this.setState({ runActive: false }); return; }
+    this.setState({ runPct: 0, runActive: true });
+    this._runT = setInterval(this.tickRun, 70);
+  };
+
+  // One word gives one letter, two or more give two.
+  static initials(name) {
+    const w = name.trim().split(/\s+/);
+    return (w.length === 1 ? w[0][0] : w[0][0] + w[1][0]).toUpperCase();
+  }
+
+  // Floored at one line: a ref-callback measure runs before layout, so
+  // scrollHeight can read 0 and would otherwise collapse the field.
+  growComposer = (el) => {
+    if (!el) return;
+    el.style.height = "auto";
+    const line = parseFloat(getComputedStyle(el).lineHeight) || 17;
+    const min = Math.ceil(line);
+    el.style.height = `${Math.max(Math.min(el.scrollHeight, line * 4), min)}px`;
+  };
+
+  static ROWS = [
+    { run: "sweep-014", state: "Running",  retained: 81, delta: 4 },
+    { run: "sweep-013", state: "Valid",    retained: 77, delta: -12 },
+    { run: "sweep-012", state: "Archived", retained: 89, delta: null }
+  ];
+
+  static STATE_HUES = {
+    Running:  { text: "#5B93FF", line: "#3F6BC4" },
+    Valid:    { text: "#3BD16F", line: "#2A8C4A" },
+    Archived: { text: "#8C877C", line: "#33312C" }
+  };
+
+  componentDidMount() {
+    this.measureSpine();
+    if (window.ResizeObserver && this._wrap) {
+      this._ro = new ResizeObserver(() => this.measureSpine());
+      this._ro.observe(this._wrap);
+    }
+    window.addEventListener("resize", this._onResize = () => this.measureSpine());
+    window.addEventListener("load", this._onResize);
+    document.addEventListener("visibilitychange", this._onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(this._onResize);
+  }
+
+  componentWillUnmount() {
+    if (this._ro) this._ro.disconnect();
+    clearTimeout(this._retry);
+    clearTimeout(this._toastT);
+    clearInterval(this._runT);
+    window.removeEventListener("resize", this._onResize);
+    window.removeEventListener("load", this._onResize);
+    document.removeEventListener("visibilitychange", this._onResize);
+  }
+
+  // Anchor the spine to the first and last node centers, not the wrapper box:
+  // the wrapper's height is driven by card heights, so % insets can't find them.
+  // Timers, not rAF: requestAnimationFrame never fires while the document
+  // is hidden, which stalled the first measurement on backgrounded loads.
+  retrySpine() {
+    clearTimeout(this._retry);
+    this._retry = setTimeout(() => this.measureSpine(), 50);
+  }
+
+  measureSpine() {
+    const wrap = this._wrap;
+    if (!wrap) return this.retrySpine();
+    const nodes = wrap.querySelectorAll("[data-spine-node]");
+    if (nodes.length < 2) return this.retrySpine();
+    if (this._ro && !this._roNodes) {
+      nodes.forEach((n) => this._ro.observe(n));
+      this._roNodes = true;
+    }
+    const base = wrap.getBoundingClientRect();
+    const first = nodes[0].getBoundingClientRect();
+    const last = nodes[nodes.length - 1].getBoundingClientRect();
+    const top = first.top - base.top + first.height / 2;
+    const h = (last.top - base.top + last.height / 2) - top;
+    const centers = Array.from(nodes).map((n) => {
+      const r = n.getBoundingClientRect();
+      return r.top - base.top + r.height / 2 - top;
+    });
+    // A zero span means layout/fonts have not settled: retry next frame
+    // rather than latching the measurement.
+    if (!(h > 1)) return this.retrySpine();
+    const prev = this.state.centers;
+    const moved = centers.length !== prev.length ||
+      centers.some((c, i) => Math.abs(c - prev[i]) > 0.5);
+    if (moved || Math.abs(top - this.state.spineTop) > 0.5 || Math.abs(h - this.state.spineH) > 0.5) {
+      this.setState({ spineTop: top, spineH: h, centers });
+    }
+  }
+
+  renderVals() {
+    const { d5, d6, spineTop, spineH, centers } = this.state;
+    const ringStyle = (pct) => ({
+      width: "17px", height: "17px", borderRadius: "50%", flexShrink: 0,
+      // A full ring is a solid fill, not a 100% conic — the gradient's
+      // 0°/360° seam otherwise leaves a hairline gap at the top.
+      background: pct >= 100 ? "#FFD600" : `conic-gradient(#FFD600 0 ${pct}%, rgba(232,228,218,0.14) ${pct}%)`,
+      mask: "radial-gradient(farthest-side, transparent 52%, #000 55%)",
+      WebkitMask: "radial-gradient(farthest-side, transparent 52%, #000 55%)"
+    });
+    const mode = this.state.spine ?? this.props.spine ?? "mid";
+    const hued = this.state.hued ?? this.props.spineHued ?? false;
+    const NODE_HUES = ["#5B93FF", "#FFD600", "#3BD16F"];
+    const ease = "cubic-bezier(.37,0,.16,1)";
+
+    // viewBox height == rendered px height, so the curve scales uniformly.
+    const h = Math.max(spineH, 1);
+    const NODE_X = 23.5; // node centre within the 46px gutter
+    const BOW_X = 1;     // single-bow belly
+    const AMP = 10;      // bow depth, shallow
+
+    // Single: one symmetric bow left of the nodes.
+    // Double: weaves through every node centre, bowing alternately.
+    let path = `M${NODE_X - 6} 0 C${BOW_X} ${h * 0.26} ${BOW_X} ${h * 0.74} ${NODE_X - 6} ${h}`;
+    if ((mode === "mid" || mode === "midLeft") && centers.length > 1) {
+      // midLeft anchors to the node's left edge instead of its centre,
+      // sliding the whole spine ~10px further out of the column.
+      const ax = mode === "midLeft" ? NODE_X - 9.5 : NODE_X;
+      // One true circular arc per gap: endpoints sit ON consecutive node
+      // centres, each bow swings left to its deepest point mid-gap.
+      // sweep-flag 0 travelling down = bulge left. r from chord + sagitta.
+      path = `M${ax} ${centers[0].toFixed(2)}`;
+      for (let i = 0; i < centers.length - 1; i++) {
+        const L = centers[i + 1] - centers[i];
+        const r = (AMP * AMP + (L / 2) * (L / 2)) / (2 * AMP);
+        path += ` A${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${ax} ${centers[i + 1].toFixed(2)}`;
+      }
+    }
+
+    // Count marks: three ways a countable glyph can survive growing numbers.
+    const COUNTS = [4, 12, 37];
+    const tick = { width: "2px", height: "13px", background: "#FFD600", borderRadius: "1px" };
+    const countSets = COUNTS.map((n) => {
+      const fives = Math.floor(n / 5), rem5 = n % 5;
+      const tens = Math.floor(n / 10), rem10 = n % 10;
+      const groups = [];
+      for (let g = 0; g < fives; g++) groups.push({ ticks: [0, 1, 2, 3], struck: true });
+      if (rem5) groups.push({ ticks: Array.from({ length: rem5 }, (_, i) => i), struck: false });
+      const rings = [];
+      for (let r = 0; r < tens; r++) rings.push({ style: ringStyle(100) });
+      if (rem10) rings.push({ style: ringStyle(rem10 * 10) });
+      return {
+        n, label: String(n),
+        groups,
+        dots: Array.from({ length: n }, (_, i) => ({ i })),
+        rings
+      };
+    });
+
+    const { retain, notify, mode: radioMode, selOpen, strategy, selHover } = this.state;
+
+    // Checkbox: the swept corner flips and the fill arrives; the tick is a
+    // path so it can be drawn in the ground colour rather than a glyph.
+    const boxStyle = (on, hue, line) => ({
+      width: "17px", height: "17px", flexShrink: 0, display: "grid",
+      placeItems: "center", cursor: "pointer",
+      background: on ? hue : "transparent",
+      border: `1px solid ${on ? hue : line}`,
+      borderRadius: on ? "7px 0 7px 0" : "0 7px 0 7px",
+      transition: "background-color 200ms ease, border-color 200ms ease, border-radius 320ms cubic-bezier(.37,0,.16,1)"
+    });
+    const tickStyleFor = (on) => ({
+      width: "10px", height: "10px", opacity: on ? 1 : 0,
+      transform: on ? "scale(1)" : "scale(0.5)",
+      transition: "opacity 160ms ease, transform 240ms cubic-bezier(.37,0,.16,1)"
+    });
+    const radioRing = (on) => ({
+      width: "17px", height: "17px", flexShrink: 0, borderRadius: "50%",
+      display: "grid", placeItems: "center", cursor: "pointer",
+      border: `1px solid ${on ? "#FFD600" : "#33312C"}`,
+      transition: "border-color 200ms ease"
+    });
+    const radioDot = (on) => ({
+      width: "9px", height: "9px", borderRadius: "50%", background: "#FFD600",
+      transform: on ? "scale(1)" : "scale(0)",
+      transition: "transform 260ms cubic-bezier(.37,0,.16,1)"
+    });
+    const optStyle = (name) => ({
+      display: "flex", alignItems: "center", justifyContent: "space-between",
+      gap: "8px", padding: "6px 10px", fontFamily: "inherit", fontSize: "11.5px",
+      textAlign: "left", width: "100%", cursor: "pointer", border: "none",
+      color: strategy === name ? "#5B93FF" : "#E8E4DA",
+      background: selHover === name ? "#161616" : "transparent",
+      transition: "background-color 140ms ease, color 140ms ease"
+    });
+
+    // Sorting: first click on a column sorts ascending, second reverses.
+    const { sortKey, sortDir } = this.state;
+    const dir = sortDir === "asc" ? 1 : -1;
+    const sorted = Component.ROWS.slice().sort((a, b) => {
+      let x = a[sortKey], y = b[sortKey];
+      if (x === null) return 1;          // nulls always sink
+      if (y === null) return -1;
+      if (typeof x === "string") return x.localeCompare(y) * dir;
+      return (x - y) * dir;
+    });
+    const thStyle = {
+      padding: 0, borderBottom: "1px solid #33312C", whiteSpace: "nowrap"
+    };
+    const thBtn = (key, align) => ({
+      display: "flex", alignItems: "center", gap: "5px", width: "100%",
+      justifyContent: align === "right" ? "flex-end" : "flex-start",
+      padding: "7px 11px", background: "transparent", border: "none",
+      fontFamily: "inherit", fontSize: "9.5px", fontWeight: 500,
+      textTransform: "uppercase", letterSpacing: "0.1em", cursor: "pointer",
+      color: sortKey === key ? "#E8E4DA" : "#8C877C",
+      transition: "color 160ms ease"
+    });
+    const caret = (key) => ({
+      width: "8px", height: "5px", flexShrink: 0,
+      opacity: sortKey === key ? 1 : 0.25,
+      transform: sortKey === key && sortDir === "desc" ? "rotate(180deg)" : "rotate(0deg)",
+      transition: "transform 240ms cubic-bezier(.37,0,.16,1), opacity 160ms ease"
+    });
+    const sortBy = (key) => () => this.setState(
+      sortKey === key ? { sortDir: sortDir === "asc" ? "desc" : "asc" } : { sortKey: key, sortDir: "asc" }
+    );
+    const tableRows = sorted.map((r, i) => {
+      const last = i === sorted.length - 1;
+      const td = {
+        padding: "7px 11px", fontVariantNumeric: "tabular-nums",
+        borderBottom: last ? "none" : "1px solid #1F1E1B"
+      };
+      const hue = Component.STATE_HUES[r.state];
+      return {
+        run: r.run,
+        retained: `${r.retained}%`,
+        delta: r.delta === null ? "—" : (r.delta > 0 ? `+${r.delta}` : `−${Math.abs(r.delta)}`),
+        td,
+        tdNum: Object.assign({}, td, { textAlign: "right" }),
+        tdDelta: Object.assign({}, td, {
+          textAlign: "right",
+          color: r.delta === null ? "#8C877C" : (r.delta > 0 ? "#3BD16F" : "#FF5A62")
+        }),
+        badgeLabel: r.state,
+        badgeStyle: {
+          display: "inline-flex", alignItems: "center", padding: "2px 8px",
+          fontSize: "9.5px", textTransform: "uppercase", letterSpacing: "0.1em",
+          fontWeight: 500, color: hue.text, border: `1px solid ${hue.line}`,
+          borderRadius: "0 9px 0 9px"
+        }
+      };
+    });
+
+    const { tab, acc, seg, toast, modal, chips, drag } = this.state;
+    const EASE = "cubic-bezier(.37,0,.16,1)";
+
+    const TAB_TEXT = {
+      Overview: "Four hues, one ground. Blue for state, red for loss, yellow for review, green for valid — and nothing else gets a colour.",
+      Geometry: "Three corners stay sharp and one sweeps. Rules are sinusoids, the spine is an arc, proportion closes a ring.",
+      Type: "Space Grotesk throughout. The geometric grotesque carries the circle-and-square logic without reading as a terminal."
+    };
+    const tabStyle = (name) => ({
+      padding: "6px 2px 7px", background: "transparent", border: "none",
+      borderBottom: `2px solid ${tab === name ? "#5B93FF" : "transparent"}`,
+      fontFamily: "inherit", fontSize: "11.5px", cursor: "pointer",
+      fontWeight: tab === name ? 600 : 400,
+      color: tab === name ? "#5B93FF" : "#8C877C",
+      transition: `color 200ms ease, border-color 200ms ease`
+    });
+
+    const ACC = [
+      { k: "Chroma", t: "Why the line takes the colour", b: "On paper the black border was the structure and hue was an accent. On black there is no ink to spend, so the 1px line itself carries the role — which is why every colour has a brighter variant here than in the light theme." },
+      { k: "Counts",  t: "When a mark stops being countable", b: "Four dots read instantly; thirty-seven do not. Past ten, one ring per ten with a partial last ring keeps the claim honest, because the denominator is fixed at ten." },
+      { k: "Motion",  t: "What the swept corner does on hover", b: "The cut flips diagonally rather than easing to a rounder radius. It is the same gesture on buttons, checkboxes and the open dropdown, so interaction always reads as the shape re-cutting itself." }
+    ].map((r) => {
+      const open = acc === r.k;
+      return {
+        title: r.t, body: r.b, open,
+        toggle: () => this.setState({ acc: open ? null : r.k }),
+        head: {
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          gap: "10px", width: "100%", padding: "9px 12px", cursor: "pointer",
+          background: "transparent", border: "none", textAlign: "left",
+          fontFamily: "inherit", fontSize: "12px", fontWeight: 600,
+          color: open ? "#F4F1E8" : "#A9A49A",
+          transition: "color 180ms ease"
+        },
+        caret: {
+          width: "9px", height: "6px", flexShrink: 0,
+          transform: open ? "rotate(180deg)" : "rotate(0deg)",
+          transition: `transform 280ms ${EASE}`
+        },
+        panel: {
+          display: open ? "block" : "none",
+          padding: "0 12px 11px", fontSize: "11.5px", color: "#A9A49A", maxWidth: "62ch"
+        },
+        row: {
+          borderBottom: "1px solid #1F1E1B",
+          borderLeft: `2px solid ${open ? "#5B93FF" : "transparent"}`,
+          transition: "border-color 200ms ease"
+        }
+      };
+    });
+
+    const segStyle = (name) => ({
+      padding: "5px 13px", fontFamily: "inherit", fontSize: "11px",
+      cursor: "pointer", border: "none",
+      color: seg === name ? "#0A0A0A" : "#8C877C",
+      background: seg === name ? "#E8E4DA" : "transparent",
+      transition: "background-color 200ms ease, color 200ms ease"
+    });
+
+    const CHIP_HUES = {
+      blue: { text: "#5B93FF", line: "#3F6BC4" },
+      red: { text: "#FF5A62", line: "#A8333B" },
+      yellow: { text: "#FFD600", line: "#A8901A" },
+      green: { text: "#3BD16F", line: "#2A8C4A" }
+    };
+
+    const swatch = (active) => ({
+      padding: "3px 9px", fontFamily: "inherit", fontSize: "9.5px",
+      textTransform: "uppercase", letterSpacing: "0.1em", cursor: "pointer",
+      color: active ? "#0A0A0A" : "#8C877C",
+      background: active ? "#8C877C" : "transparent",
+      border: "1px solid #33312C",
+      borderRadius: "0 9px 0 9px",
+      transition: "background-color 200ms ease, color 200ms ease"
+    });
+
+    return {
+      spineWrap: (el) => { this._wrap = el; if (el) this.retrySpine(); },
+      spineViewBox: `0 0 46 ${h}`,
+      spinePath: path,
+      singleBtn: swatch(mode === "single"),
+      midLeftBtn: swatch(mode === "midLeft"),
+      pickSingle: () => this.setState({ spine: "single" }),
+      pickMidLeft: () => this.setState({ spine: "midLeft" }),
+      spineStyle: {
+        position: "absolute", left: 0, width: "46px",
+        top: `${spineTop}px`, height: `${h}px`,
+        opacity: spineH > 1 ? 1 : 0,
+        overflow: "visible",
+        pointerEvents: "none"
+      },
+      midBtn: swatch(mode === "mid"),
+      pickMid: () => this.setState({ spine: "mid" }),
+      hueBtn: swatch(hued),
+      toggleHue: () => this.setState({ hued: !hued }),
+      spineStroke: hued ? "url(#spineHue)" : "#3A382F",
+      // Stops land exactly where each node sits, so the stroke reads as an
+      // interpolation between the node marks rather than a decorative ramp.
+      countSets,
+      tickStyle: tick,
+
+      // Switch: the knob carries the swept corner and flips as it travels.
+      switches: [
+        { key: "theme", label: "Emissive accents", hue: "#5B93FF", line: "#3F6BC4" },
+        { key: "live", label: "Stream partial rows", hue: "#3BD16F", line: "#2A8C4A" }
+      ].map((sw) => {
+        const on = this.state[sw.key];
+        return {
+          label: sw.label,
+          toggle: () => this.setState({ [sw.key]: !on }),
+          track: {
+            position: "relative", width: "34px", height: "18px", flexShrink: 0,
+            cursor: "pointer", borderRadius: "9px",
+            background: on ? sw.hue : "transparent",
+            border: `1px solid ${on ? sw.hue : "#33312C"}`,
+            transition: "background-color 240ms ease, border-color 240ms ease"
+          },
+          knob: {
+            position: "absolute", top: "2px", left: on ? "18px" : "2px",
+            width: "12px", height: "12px",
+            background: on ? "#0A0A0A" : "#8C877C",
+            borderRadius: on ? "5px 0 5px 0" : "0 5px 0 5px",
+            transition: `left 260ms ${EASE}, background-color 200ms ease, border-radius 260ms ${EASE}`
+          },
+          stateLabel: on ? "On" : "Off",
+          stateStyle: {
+            fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.1em",
+            color: on ? sw.hue : "#8C877C", transition: "color 200ms ease"
+          }
+        };
+      }),
+
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false, menuHover: null }),
+      menuBtn: {
+        width: "26px", height: "24px", display: "grid", placeItems: "center",
+        cursor: "pointer", background: this.state.menuOpen ? "#141414" : "transparent",
+        border: `1px solid ${this.state.menuOpen ? "#8C877C" : "#33312C"}`,
+        borderRadius: "0 8px 0 8px", color: "#8C877C",
+        transition: "background-color 180ms ease, border-color 180ms ease"
+      },
+      menuPanel: {
+        position: "absolute", left: 0, top: "calc(100% + 5px)", zIndex: 6,
+        minWidth: "172px", background: "#0F0F0F", border: "1px solid #33312C",
+        borderRadius: "0 0 0 12px", overflow: "hidden", padding: "3px 0",
+        display: this.state.menuOpen ? "block" : "none"
+      },
+      menuGroups: [
+        { items: [{ n: "Duplicate", k: "⌘D", hue: "#E8E4DA" }, { n: "Rename", k: "⌘R", hue: "#E8E4DA" }] },
+        { items: [{ n: "Archive", k: "", hue: "#E8E4DA" }, { n: "Delete run", k: "⌫", hue: "#FF5A62" }] }
+      ].map((g, gi) => ({
+        key: gi,
+        divider: { height: "1px", background: "#1F1E1B", margin: "3px 0" },
+        isFirst: gi === 0,
+        items: g.items.map((it) => ({
+          name: it.n, keys: it.k,
+          pick: () => this.setState({ menuOpen: false, menuHover: null }),
+          enter: () => this.setState({ menuHover: it.n }),
+          leave: () => this.setState({ menuHover: null }),
+          style: {
+            display: "flex", alignItems: "center", justifyContent: "space-between",
+            gap: "14px", width: "100%", padding: "5px 10px", textAlign: "left",
+            fontFamily: "inherit", fontSize: "11px", cursor: "pointer", border: "none",
+            color: it.hue,
+            background: this.state.menuHover === it.n ? "#161616" : "transparent",
+            transition: "background-color 140ms ease"
+          },
+          keyStyle: { fontSize: "9.5px", color: "#8C877C", flexShrink: 0 }
+        }))
+      })),
+
+      treeNodes: [
+        { key: "inputs", label: "inputs", hue: "#5B93FF", children: ["manifest.json", "seeds.csv", "filters.yaml"] },
+        { key: "outputs", label: "outputs", hue: "#3BD16F", children: ["retained.parquet", "dropped.log"] }
+      ].map((n) => {
+        const open = this.state.treeOpen[n.key];
+        return {
+          label: n.label, open,
+          toggle: () => this.setState((s) => ({ treeOpen: Object.assign({}, s.treeOpen, { [n.key]: !open }) })),
+          head: {
+            display: "flex", alignItems: "center", gap: "7px", width: "100%",
+            padding: "5px 9px", textAlign: "left", cursor: "pointer",
+            background: "transparent", border: "none", fontFamily: "inherit",
+            fontSize: "11.5px", color: open ? "#F4F1E8" : "#A9A49A",
+            transition: "color 180ms ease"
+          },
+          caret: {
+            width: "8px", height: "6px", flexShrink: 0,
+            transform: open ? "rotate(90deg)" : "rotate(0deg)",
+            transition: `transform 240ms ${EASE}`
+          },
+          dot: { width: "6px", height: "6px", borderRadius: "50%", background: n.hue, flexShrink: 0 },
+          panel: { display: open ? "block" : "none", paddingBottom: "3px" },
+          children: n.children.map((c, ci) => ({
+            key: ci, name: c,
+            style: {
+              display: "block", width: "100%", textAlign: "left",
+              padding: "4px 9px 4px 30px", fontFamily: "inherit", fontSize: "11px",
+              color: "#8C877C", background: "transparent", border: "none",
+              borderLeft: "1px solid #1F1E1B", marginLeft: "14px", cursor: "pointer",
+              transition: "color 160ms ease, border-color 160ms ease"
+            }
+          }))
+        };
+      }),
+
+      bannerOn: this.state.banner,
+      dismissBanner: () => this.setState({ banner: false }),
+      restoreBanner: () => this.setState({ banner: true }),
+
+      trackRef: (el) => { this._track = el; },
+      onTrackDown: this.startDrag,
+      sliderVal: `${this.state.slider}`,
+      sliderFill: { display: "block", width: `${this.state.slider}%`, height: "100%", background: "#5B93FF", borderRadius: "2px" },
+      sliderKnob: {
+        position: "absolute", top: "50%", left: `${this.state.slider}%`,
+        width: "15px", height: "15px", marginLeft: "-7.5px", marginTop: "-7.5px",
+        cursor: this.state.dragging ? "grabbing" : "grab",
+        background: this.state.dragging ? "#5B93FF" : "#0A0A0A",
+        border: `1px solid ${this.state.dragging ? "#0A0A0A" : "#5B93FF"}`,
+        borderRadius: this.state.dragging ? "6px 0 6px 0" : "0 6px 0 6px",
+        transition: "border-radius 240ms cubic-bezier(.37,0,.16,1), background-color 160ms ease, border-color 160ms ease"
+      },
+
+      countVal: `${this.state.count}`,
+      dec: this.bump("bDec", () => this.setState((s) => ({ count: Math.max(1, s.count - 1) }))),
+      inc: this.bump("bInc", () => this.setState((s) => ({ count: Math.min(64, s.count + 1) }))),
+      decStyle: {
+        width: "26px", display: "grid", placeItems: "center", background: "transparent",
+        border: "none", borderRight: "1px solid #33312C", color: "#8C877C",
+        fontFamily: "inherit", fontSize: "13px", lineHeight: 1, cursor: "pointer",
+        transition: "color 180ms ease, background-color 180ms ease",
+        animation: this.state.bDec ? "stepBump 240ms cubic-bezier(.37,0,.16,1)" : "none"
+      },
+      incStyle: {
+        width: "26px", display: "grid", placeItems: "center", background: "transparent",
+        border: "none", borderLeft: "1px solid #33312C", color: "#8C877C",
+        fontFamily: "inherit", fontSize: "13px", lineHeight: 1, cursor: "pointer",
+        transition: "color 180ms ease, background-color 180ms ease",
+        animation: this.state.bInc ? "stepBump 240ms cubic-bezier(.37,0,.16,1)" : "none"
+      },
+
+      splitOpen: this.state.splitOpen,
+      toggleSplit: () => this.setState((s) => ({ splitOpen: !s.splitOpen })),
+      closeSplit: () => this.setState({ splitOpen: false }),
+      splitMenu: {
+        position: "absolute", right: 0, top: "calc(100% + 5px)", zIndex: 6,
+        minWidth: "158px", background: "#0F0F0F", border: "1px solid #3F6BC4",
+        borderRadius: "0 0 0 12px", overflow: "hidden",
+        display: this.state.splitOpen ? "block" : "none"
+      },
+      splitItems: ["Run and validate", "Run without writing", "Queue for later"].map((name) => ({
+        name, pick: () => this.setState({ splitOpen: false }),
+        style: {
+          display: "block", width: "100%", textAlign: "left", padding: "6px 10px",
+          fontFamily: "inherit", fontSize: "11px", color: "#E8E4DA",
+          background: "transparent", border: "none", cursor: "pointer"
+        }
+      })),
+
+      pages: [1, 2, 3, null, 9].map((n, i) => ({
+        key: i, label: n === null ? "…" : String(n),
+        isGap: n === null, isPage: n !== null,
+        pick: n === null ? undefined : () => this.setState({ page: n }),
+        gapStyle: {
+          minWidth: "22px", height: "22px", display: "grid", placeItems: "center",
+          padding: "0 5px", fontSize: "10.5px", color: "#8C877C"
+        },
+        style: {
+          minWidth: "22px", height: "22px", display: "grid", placeItems: "center",
+          padding: "0 5px", fontFamily: "inherit", fontSize: "10.5px",
+          fontVariantNumeric: "tabular-nums",
+          cursor: "pointer",
+          color: this.state.page === n ? "#0A0A0A" : "#8C877C",
+          background: this.state.page === n ? "#5B93FF" : "transparent",
+          border: `1px solid ${this.state.page === n ? "#5B93FF" : "#33312C"}`,
+          borderRadius: "0 7px 0 7px",
+          transition: "color 180ms ease, background-color 180ms ease, border-color 180ms ease"
+        }
+      })),
+      pageLabel: `Page ${this.state.page} of 9`,
+      prevPage: () => this.setState((s) => ({ page: Math.max(1, s.page - 1) })),
+      nextPage: () => this.setState((s) => ({ page: Math.min(9, s.page + 1) })),
+
+      // September 2026 starts on a Tuesday; today is the 18th.
+      dayCells: [null, null].concat(Array.from({ length: 30 }, (_, i) => i + 1)).map((d, i) => {
+        const sel = d === this.state.day, today = d === 18;
+        return {
+          key: i, label: d === null ? "" : String(d), isDay: d !== null, isBlank: d === null,
+          pick: d === null ? undefined : () => this.setState({ day: d }),
+          style: {
+            height: "24px", display: "grid", placeItems: "center",
+            fontFamily: "inherit", fontSize: "10.5px", fontVariantNumeric: "tabular-nums",
+            cursor: "pointer",
+            color: sel ? "#FFFFFF" : (today ? "#FFD600" : "#A9A49A"),
+            fontWeight: sel ? 600 : 400,
+            background: sel ? "#5B93FF" : "transparent",
+            border: `1px solid ${sel ? "#5B93FF" : (today ? "#A8901A" : "transparent")}`,
+            borderRadius: sel ? "0 8px 0 8px" : "50%",
+            transition: "background-color 180ms ease, color 180ms ease, border-color 180ms ease"
+          }
+        };
+      }),
+      weekHeads: ["S", "M", "T", "W", "T", "F", "S"].map((d, i) => ({ key: i, label: d })),
+
+      searchVal: this.state.search,
+      onSearch: (e) => this.setState({ search: e.target.value }),
+      clearSearch: () => this.setState({ search: "" }),
+      hasSearch: !!this.state.search,
+
+      runPctLabel: `${this.state.runPct}%`,
+      runFill: {
+        display: "block", width: `${this.state.runPct}%`, height: "100%",
+        background: Component.mix("#FFD600", "#3BD16F", this.state.runPct / 100),
+        borderRadius: "2px",
+        transition: "width 90ms linear, background-color 240ms ease"
+      },
+      runPctStyle: {
+        width: "36px", flexShrink: 0, textAlign: "right", fontSize: "10.5px",
+        fontVariantNumeric: "tabular-nums",
+        color: Component.mix("#FFD600", "#3BD16F", this.state.runPct / 100),
+        transition: "color 240ms ease"
+      },
+      runBtn: {
+        flexShrink: 0, padding: "4px 11px", fontFamily: "inherit", fontSize: "10px",
+        textTransform: "uppercase", letterSpacing: "0.1em", cursor: "pointer",
+        color: this.state.runActive ? "#FFD600" : "#5B93FF",
+        background: "transparent",
+        border: `1px solid ${this.state.runActive ? "#A8901A" : "#3F6BC4"}`,
+        borderRadius: "0 10px 0 10px",
+        transition: "color 200ms ease, border-color 200ms ease, background-color 200ms ease"
+      },
+      runLabel: this.state.runActive ? "Pause" : (this.state.runPct === 100 ? "Replay" : "Start"),
+      toggleRunClick: this.toggleRun,
+
+      stageDots: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+        style: {
+          flex: 1, height: "5px", borderRadius: "1px",
+          background: i < this.state.stage
+            ? Component.mix("#FFD600", "#3BD16F", this.state.stage / 8)
+            : "#1F1E1B",
+          transition: "background-color 220ms ease"
+        }
+      })),
+      stageLabel: `${this.state.stage}/8`,
+      stageLabelStyle: {
+        width: "36px", flexShrink: 0, textAlign: "right", fontSize: "10.5px",
+        fontVariantNumeric: "tabular-nums",
+        color: Component.mix("#FFD600", "#3BD16F", this.state.stage / 8),
+        transition: "color 240ms ease"
+      },
+      stepBack: () => this.setState((s) => ({ stage: Math.max(0, s.stage - 1) })),
+      stepFwd: () => this.setState((s) => ({ stage: Math.min(8, s.stage + 1) })),
+      arrowStyle: {
+        width: "22px", height: "20px", display: "grid", placeItems: "center",
+        flexShrink: 0, cursor: "pointer", background: "transparent",
+        border: "1px solid #33312C", color: "#8C877C",
+        fontFamily: "inherit", fontSize: "10px",
+        transition: "color 180ms ease, border-color 180ms ease"
+      },
+
+      // Progress: the fill keeps the round cap so it reads as a drawn stroke.
+      bars: [
+        { label: "Retained", pct: "81%", hue: "#5B93FF", width: { display: "block", width: "81%", height: "100%", background: "#5B93FF", borderRadius: "2px" } },
+        { label: "Reviewed", pct: "34%", hue: "#FFD600", width: { display: "block", width: "34%", height: "100%", background: "#FFD600", borderRadius: "2px" } },
+        { label: "Dropped", pct: "13%", hue: "#FF5A62", width: { display: "block", width: "13%", height: "100%", background: "#FF5A62", borderRadius: "2px" } }
+      ],
+      steps: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+        style: {
+          flex: 1, height: "5px", borderRadius: "1px",
+          background: i < 5 ? "#3BD16F" : "#1F1E1B"
+        }
+      })),
+
+      tipOn: this.state.tip,
+      showTip: () => this.setState({ tip: true }),
+      hideTip: () => this.setState({ tip: false }),
+
+      navItems: ["Runs", "Sweeps", "Archive", "Settings"].map((name) => {
+        const on = this.state.nav === name;
+        return {
+          name,
+          pick: () => this.setState({ nav: name }),
+          style: {
+            display: "flex", alignItems: "center", justifyContent: "space-between",
+            width: "100%", padding: "6px 10px", cursor: "pointer",
+            fontFamily: "inherit", fontSize: "11.5px", textAlign: "left",
+            background: on ? "#141414" : "transparent", border: "none",
+            borderLeft: `2px solid ${on ? "#5B93FF" : "transparent"}`,
+            color: on ? "#F4F1E8" : "#8C877C",
+            fontWeight: on ? 600 : 400,
+            transition: "background-color 180ms ease, color 180ms ease, border-color 180ms ease"
+          },
+          on
+        };
+      }),
+
+      opInitials: Component.initials("Operator"),
+      deskInitials: Component.initials("Review Desk"),
+      msg: this.state.msg,
+      composerRef: (el) => {
+        this._composer = el;
+        if (el) setTimeout(() => this.growComposer(el), 0);
+      },
+      onMsg: (e) => { this.setState({ msg: e.target.value }); this.growComposer(e.target); },
+      focusComposer: () => this.setState({ composerFocus: true }),
+      blurComposer: () => this.setState({ composerFocus: false }),
+      composerBox: {
+        display: "flex", alignItems: "flex-start", gap: "9px",
+        padding: "7px 9px",
+        background: this.state.composerFocus ? "#0E1017" : "#0F0F0F",
+        border: `1px solid ${this.state.composerFocus ? "#5B93FF" : "#33312C"}`,
+        borderRadius: "0 0 0 16px",
+        transition: "border-color 220ms ease, background-color 220ms ease"
+      },
+      // Armed = outline only; the fill is the hover reward. Clearing the
+      // field disarms it back to grey.
+      sendArmed: !!this.state.msg.trim(),
+      sendIdle: !this.state.msg.trim(),
+      sendBtn: {
+        flexShrink: 0, alignSelf: "flex-end", padding: "5px 13px", fontFamily: "inherit",
+        fontSize: "11px", fontWeight: 600, background: "transparent",
+        cursor: this.state.msg.trim() ? "pointer" : "not-allowed",
+        color: this.state.msg.trim() ? "#5B93FF" : "#8C877C",
+        border: `1px solid ${this.state.msg.trim() ? "#5B93FF" : "#33312C"}`,
+        borderRadius: "0 11px 0 11px",
+        transition: "background-color 220ms ease, color 220ms ease, border-color 220ms ease, border-radius 280ms cubic-bezier(.37,0,.16,1)"
+      },
+      clearMsg: () => {
+        this.setState({ msg: "" });
+        if (this._composer) { this._composer.value = ""; this.growComposer(this._composer); }
+      },
+
+      tabs: ["Overview", "Geometry", "Type"].map((name) => ({
+        name, style: tabStyle(name), pick: () => this.setState({ tab: name })
+      })),
+      tabBody: TAB_TEXT[tab],
+      accRows: ACC,
+      segs: ["Runs", "Sweeps", "Archive"].map((name) => ({
+        name, style: segStyle(name), pick: () => this.setState({ seg: name })
+      })),
+      chipList: chips.map((c) => ({
+        name: c,
+        remove: () => this.setState({ chips: chips.filter((x) => x !== c) }),
+        style: {
+          display: "inline-flex", alignItems: "center", gap: "6px",
+          padding: "3px 6px 3px 9px", fontSize: "10.5px",
+          color: CHIP_HUES[c].text, border: `1px solid ${CHIP_HUES[c].line}`,
+          borderRadius: "0 9px 0 9px"
+        },
+        x: {
+          display: "grid", placeItems: "center", width: "13px", height: "13px",
+          borderRadius: "50%", border: "none", cursor: "pointer",
+          background: "transparent", color: CHIP_HUES[c].text,
+          fontFamily: "inherit", fontSize: "11px", lineHeight: 1,
+          transition: "background-color 160ms ease, color 160ms ease"
+        }
+      })),
+      chipsEmpty: chips.length === 0,
+      resetChips: () => this.setState({ chips: ["blue", "red", "yellow", "green"] }),
+
+      dropStyle: {
+        display: "grid", placeItems: "center", gap: "4px", padding: "20px 16px",
+        textAlign: "center", cursor: "pointer",
+        border: `1px dashed ${drag ? "#5B93FF" : "#33312C"}`,
+        background: drag ? "#0E1017" : "#0F0F0F",
+        borderRadius: "0 0 0 20px",
+        transition: `border-color 200ms ease, background-color 200ms ease`
+      },
+      dragOn: () => this.setState({ drag: true }),
+      dragOff: () => this.setState({ drag: false }),
+
+      // Kept mounted through the exit so the fade can play, then unmounted.
+      toastOn: toast || this.state.toastExit,
+      toastAnim: {
+        display: "inline-block",
+        animation: this.state.toastExit
+          ? `toastOut 260ms ${EASE} both`
+          : `toastIn 420ms ${EASE} both`
+      },
+      dismissToast: () => {
+        if (this.state.toastExit) return;
+        this.setState({ toastExit: true });
+        this._toastT = setTimeout(() => this.setState({ toast: false, toastExit: false }), 250);
+      },
+      showToast: () => {
+        clearTimeout(this._toastT);
+        this.setState({ toast: true, toastExit: false });
+      },
+
+      modalOn: modal,
+      openModal: () => this.setState({ modal: true }),
+      closeModal: () => this.setState({ modal: false, m6: false }),
+
+      // The dialog's primary action is the D6 wipe, on its own hover state.
+      enterM6: () => this.setState({ m6: true }),
+      leaveM6: () => this.setState({ m6: false }),
+      m6Btn: {
+        position: "relative", display: "inline-flex", alignItems: "center",
+        fontFamily: "inherit", fontSize: "11px", cursor: "pointer", overflow: "hidden",
+        padding: this.state.m6 ? "6px 26px 6px 12px" : "6px 12px 6px 26px",
+        color: this.state.m6 ? "#0A0A0A" : "#8C877C",
+        background: "linear-gradient(90deg, #FF5A62, #FF5A62) no-repeat left center",
+        backgroundSize: this.state.m6 ? "100% 100%" : "0% 100%",
+        border: `1px solid ${this.state.m6 ? "#FF5A62" : "#A8333B"}`,
+        borderRadius: "12px 0 12px 0",
+        transition: `background-size 380ms ${EASE}, padding 380ms ${EASE}, color 200ms ease 90ms, border-color 240ms ease`
+      },
+      m6Dot: {
+        position: "absolute", top: "50%", width: "7px", height: "7px",
+        borderRadius: "50%", flexShrink: 0,
+        background: this.state.m6 ? "#0A0A0A" : "#FF5A62",
+        left: this.state.m6 ? "calc(100% - 19px)" : "12px",
+        transform: "translateY(-50%)",
+        transition: `left 380ms ${EASE}, background-color 200ms ease 90ms`
+      },
+
+      tableRows,
+      thStyle,
+      thRun: thBtn("run"), caretRun: caret("run"), sortRun: sortBy("run"),
+      thState: thBtn("state"), caretState: caret("state"), sortState: sortBy("state"),
+      thRetained: thBtn("retained", "right"), caretRetained: caret("retained"), sortRetained: sortBy("retained"),
+      thDelta: thBtn("delta", "right"), caretDelta: caret("delta"), sortDelta: sortBy("delta"),
+
+      retainBox: boxStyle(retain, "#5B93FF", "#3F6BC4"),
+      retainTick: tickStyleFor(retain),
+      toggleRetain: () => this.setState({ retain: !retain }),
+      notifyBox: boxStyle(notify, "#5B93FF", "#3F6BC4"),
+      notifyTick: tickStyleFor(notify),
+      toggleNotify: () => this.setState({ notify: !notify }),
+      validateRing: radioRing(radioMode === "validate"),
+      validateDot: radioDot(radioMode === "validate"),
+      pickValidate: () => this.setState({ mode: "validate" }),
+      writeRing: radioRing(radioMode === "write"),
+      writeDot: radioDot(radioMode === "write"),
+      pickWrite: () => this.setState({ mode: "write" }),
+
+      strategy,
+      selOpen,
+      toggleSel: () => this.setState({ selOpen: !selOpen }),
+      closeSel: () => this.setState({ selOpen: false, selHover: null }),
+      selBtn: {
+        width: "100%", display: "flex", alignItems: "center",
+        justifyContent: "space-between", gap: "8px",
+        padding: "7px 10px", fontFamily: "inherit", fontSize: "11.5px",
+        color: "#E8E4DA", background: "#0F0F0F", cursor: "pointer",
+        border: `1px solid ${selOpen ? "#5B93FF" : "#33312C"}`,
+        borderRadius: selOpen ? "0 7px 0 0" : "0 7px 0 7px",
+        transition: "border-color 200ms ease, border-radius 220ms ease"
+      },
+      selCaret: {
+        width: "9px", height: "6px", flexShrink: 0,
+        transform: selOpen ? "rotate(180deg)" : "rotate(0deg)",
+        transition: "transform 280ms cubic-bezier(.37,0,.16,1)"
+      },
+      selPanel: {
+        position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5,
+        background: "#0F0F0F", border: "1px solid #5B93FF", borderTop: "none",
+        borderRadius: "0 0 0 7px", overflow: "hidden",
+        display: selOpen ? "block" : "none"
+      },
+      strategies: ["Grid", "Random", "Bayesian"].map((name) => ({
+        name,
+        style: optStyle(name),
+        current: strategy === name,
+        pick: () => this.setState({ strategy: name, selOpen: false, selHover: null }),
+        enter: () => this.setState({ selHover: name }),
+        leave: () => this.setState({ selHover: null })
+      })),
+      spineStops: (hued ? centers : []).map((c, i) => ({
+        off: h > 1 ? (c / h).toFixed(4) : String(i),
+        c: NODE_HUES[i % NODE_HUES.length]
+      })),
+
+      enterD5: () => this.setState({ d5: true }),
+      leaveD5: () => this.setState({ d5: false }),
+      enterD6: () => this.setState({ d6: true }),
+      leaveD6: () => this.setState({ d6: false }),
+
+      d5Btn: {
+        display: "inline-flex", alignItems: "center", gap: "7px",
+        padding: "7px 16px 7px 12px", fontFamily: "inherit", fontSize: "11.5px",
+        cursor: "pointer", overflow: "hidden",
+        color: d5 ? "#0A0A0A" : "#8C877C",
+        background: d5 ? "#FF5A62" : "transparent",
+        border: `1px solid ${d5 ? "#FF5A62" : "#A8333B"}`,
+        borderRadius: d5 ? "0 13px 0 13px" : "13px 0 13px 0",
+        transition: `color 220ms ease, background-color 220ms ease, border-color 220ms ease, border-radius 320ms ${ease}`
+      },
+      d5Dot: {
+        width: "7px", height: "7px", borderRadius: "50%", flexShrink: 0,
+        background: d5 ? "transparent" : "#FF5A62",
+        boxShadow: d5 ? "0 0 0 2px #0A0A0A" : "0 0 0 0 #0A0A0A",
+        transform: d5 ? "scale(1.5)" : "scale(1)",
+        transition: `transform 320ms ${ease}, box-shadow 260ms ease, background-color 200ms ease`
+      },
+      d5Label: {
+        display: "inline-block",
+        fontWeight: d5 ? 600 : 400,
+        transform: d5 ? "translateX(4px)" : "translateX(0)",
+        transition: `transform 320ms ${ease}`
+      },
+
+      d6Btn: {
+        position: "relative", display: "inline-flex", alignItems: "center",
+        fontFamily: "inherit", fontSize: "11.5px",
+        cursor: "pointer", overflow: "hidden",
+        padding: d6 ? "7px 26px 7px 12px" : "7px 12px 7px 26px",
+        color: d6 ? "#0A0A0A" : "#8C877C",
+        background: "linear-gradient(90deg, #FF5A62, #FF5A62) no-repeat left center",
+        backgroundSize: d6 ? "100% 100%" : "0% 100%",
+        border: `1px solid ${d6 ? "#FF5A62" : "#A8333B"}`,
+        borderRadius: "13px 0 13px 0",
+        transition: `background-size 380ms ${ease}, padding 380ms ${ease}, color 200ms ease 90ms, border-color 240ms ease`
+      },
+      d6Dot: {
+        position: "absolute", top: "50%", width: "7px", height: "7px",
+        borderRadius: "50%", flexShrink: 0,
+        background: d6 ? "#0A0A0A" : "#FF5A62",
+        left: d6 ? "calc(100% - 19px)" : "12px",
+        transform: "translateY(-50%)",
+        transition: `left 380ms ${ease}, background-color 200ms ease 90ms`
+      },
+      d6Label: { display: "inline-block" }
+    };
+  }
+}
+</script>
+</body>
+</html>
