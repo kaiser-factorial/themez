@@ -32,6 +32,10 @@ const files = [
   'dark_primary_theme/components/support.js',
   'dark_primary_theme/components/dark-primary-theme.css',
   'dark_primary_theme/README.md',
+  'primary2_theme/components/SHOWCASE.html',
+  'primary2_theme/components/primary2-theme.css',
+  'primary2_theme/components/primary2-theme.js',
+  'primary2_theme/README.md',
 ];
 
 // Directories copied recursively.
