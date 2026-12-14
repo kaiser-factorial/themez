@@ -327,8 +327,47 @@
   }
   .card-dark-primary:hover .card-cta { border-radius: 13px 0 13px 0; }
 
+  /* Primary2 Theme Card — one card, two grounds */
+  .card-primary2 {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 34%);
+    padding: 0;
+    background: #FAFAFA;
+    border: 3px solid #111111;
+    box-shadow: 8px 8px 0px #111111;
+    color: #111111;
+    font-family: 'Courier Prime', monospace;
+  }
+  .card-primary2:hover { box-shadow: 12px 12px 0px #111111; }
+  .card-primary2 .card-accent-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #E6171F 0 33.33%, #0045AD 33.33% 66.66%, #FFD600 66.66% 100%);
+  }
+  .card-primary2 .card-light { padding: 2.5rem 2rem; }
+  .card-primary2 .card-dark {
+    display: flex; flex-direction: column; justify-content: center; gap: 1.25rem;
+    padding: 2.5rem 2rem; background: #000000; color: #F5F5F0; border-left: 3px solid #111111;
+  }
+  .card-primary2 .card-title { font-size: 1.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .card-primary2 .card-desc { font-size: 0.85rem; color: #444; line-height: 1.6; margin-bottom: 1.5rem; max-width: 52ch; }
+  .card-primary2 .card-colors { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .card-primary2 .color-dot { width: 28px; height: 28px; border: 2px solid #111; border-radius: 0; }
+  .card-primary2 .card-cta {
+    font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;
+    display: inline-block; padding: 0.5rem 1rem; border: 2px solid #111; background: #fff; color: #111;
+  }
+  .card-primary2 .card-mode { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #B5B5AE; }
+  .card-primary2 .card-shapes { display: flex; gap: 0.75rem; align-items: center; }
+  .card-primary2 .shape { display: block; width: 28px; height: 28px; }
+  .card-primary2 .shape-circle { border-radius: 50%; background: #E6171F; }
+  .card-primary2 .shape-square { background: #FFD600; }
+  .card-primary2 .shape-tri { background: #4D8DFF; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
   @media (max-width: 900px) {
     .theme-cards { grid-template-columns: 1fr; }
+    .card-primary2 { grid-template-columns: 1fr; }
+    .card-primary2 .card-dark { border-left: 0; border-top: 3px solid #111111; }
     h1 { font-size: 2rem; }
     .features { gap: 1rem; }
   }
@@ -338,7 +377,7 @@
 
 <div class="landing">
   <h1>THEME SHOWCASE</h1>
-  <p class="subtitle">Four component libraries. Four distinct design languages. Click to explore.</p>
+  <p class="subtitle">Five component libraries. Five distinct design languages. Click to explore.</p>
 
   <div class="theme-cards">
     <!-- Primary Theme Card -->
@@ -401,6 +440,25 @@
         <div class="color-dot" style="color:#3BD16F;"></div>
       </div>
       <span class="card-cta">Open the canvas →</span>
+    </a>
+
+    <!-- Primary2 Theme Card -->
+    <a href="primary2_theme/components/SHOWCASE.html" class="theme-card card-primary2">
+      <div class="card-accent-bar"></div>
+      <div class="card-light">
+        <div class="card-title">Primary2</div>
+        <div class="card-desc">Primary, straight, and in two grounds. White paper or black paper, the same red, blue and yellow fills. Circle, square and triangle are the only shapes. Every Dark Primary component, plus the workbench patterns.</div>
+        <div class="card-colors">
+          <div class="color-dot" style="background:#E6171F;"></div>
+          <div class="color-dot" style="background:#0045AD;"></div>
+          <div class="color-dot" style="background:#FFD600;"></div>
+        </div>
+        <span class="card-cta">Open the showcase →</span>
+      </div>
+      <div class="card-dark" aria-hidden="true">
+        <span class="card-mode">primary2light / primary2dark</span>
+        <div class="card-shapes"><span class="shape shape-circle"></span><span class="shape shape-square"></span><span class="shape shape-tri"></span></div>
+      </div>
     </a>
   </div>
 

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="primary2light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAFA">
+<title>Primary2 — Bauhaus, two grounds</title>
+<!-- Apply the saved / OS theme before first paint so there is no flash of the wrong ground. -->
+<script>
+(function(){try{var t=localStorage.getItem('primary2-theme');if(t!=='primary2light'&&t!=='primary2dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'primary2dark':'primary2light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+<link rel="stylesheet" href="./primary2-theme.css">
+<style>
+  /* Page chrome for this showcase only — the components below come from primary2-theme.css */
+  .sc-bar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px;
+    padding: 10px clamp(14px, 3vw, 32px); background: var(--p2-paper); border-bottom: var(--p2-bw) solid var(--p2-ink); }
+  .sc-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sc-brand a { color: inherit; text-decoration: none; }
+  .sc-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .sc-wrap { max-width: 1040px; margin: 0 auto; padding: 30px clamp(14px, 3vw, 32px) 90px; }
+  .sc-sec { margin-top: 52px; scroll-margin-top: 76px; }
+  .sc-sub { margin: 22px 0 8px; }
+  .sc-demo { padding: 20px; background: var(--p2-paper); border: 2px solid var(--p2-rule); }
+  .sc-demo + .sc-demo { margin-top: 14px; }
+  .sc-demo > .sc-cap { margin: 0 0 14px; }
+  .sc-code { margin-top: 16px; padding-top: 10px; border-top: 2px dashed var(--p2-rule); font-size: 12px; }
+  .sc-code pre { margin-top: 8px; max-height: 340px; }
+  .sc-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .sc-index a { display: inline-block; padding: 2px 9px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--p2-text); border: 2px solid var(--p2-ink); }
+  .sc-index a:hover { background: var(--p2-yellow); color: var(--p2-on-yellow); }
+  .sc-islands { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; margin-top: 22px; border: var(--p2-bw) solid var(--p2-ink); }
+  .sc-island { padding: 18px; }
+  .sc-island + .sc-island { border-left: var(--p2-bw) solid var(--p2-ink); }
+  .sc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sc-sw { display: grid; grid-template-rows: 44px auto; border: 2px solid var(--p2-ink); background: var(--p2-surface); font-size: 11px; }
+  .sc-sw > i { border-bottom: 2px solid var(--p2-ink); }
+  .sc-sw > span { padding: 4px 8px; display: grid; }
+  .sc-sw code { background: none; border: 0; padding: 0; color: var(--p2-muted); }
+  .sc-ratio { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .sc-ratio[data-pass="fail"] { color: var(--p2-red-ink); }
+  .sc-split { display: flex; align-items: stretch; min-height: 150px; border: var(--p2-bw) solid var(--p2-ink); background: var(--p2-surface); }
+  .sc-split > :first-child { flex: none; width: 200px; padding: 12px; overflow: hidden; background: var(--p2-sunken); }
+  .sc-split > :last-child { flex: 1; min-width: 0; padding: 12px; }
+  .sc-scatter { display: block; }
+  .sc-scatter circle { fill: var(--p2-blue-ink); stroke: var(--p2-paper); stroke-width: 0.8; }
+  .sc-scatter circle.b { fill: var(--p2-red-ink); }
+  .sc-scatter circle.c { fill: var(--p2-yellow-ink); }
+  .sc-foot { margin-top: 60px; padding-top: 14px; border-top: var(--p2-bw) solid var(--p2-ink); }
+  @media (max-width: 640px) { .sc-island + .sc-island { border-left: 0; border-top: var(--p2-bw) solid var(--p2-ink); } .sc-split > :first-child { width: 120px; } }
+</style>
+</head>
+<body class="theme-primary2">
+
+<header class="sc-bar">
+  <div class="sc-brand"><span class="p2-sq p2-red" aria-hidden="true"></span><span class="p2-dot p2-yellow" aria-hidden="true"></span><span class="p2-tri p2-blue" aria-hidden="true"></span><a href="#top">Primary2</a></div>
+  <div class="sc-bar-right">
+    <a href="../../index.html" class="p2-btn p2-btn-quiet p2-btn-sm">← All themes</a>
+    <div class="p2-seg" role="group" aria-label="Theme" data-sc-themeseg>
+      <button type="button" data-p2-theme="primary2light" aria-pressed="true">primary2light</button>
+      <button type="button" data-p2-theme="primary2dark" aria-pressed="false">primary2dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="sc-wrap" id="top">
+
+  <div class="p2-eyebrow">Theme · light + dark</div>
+  <h1 class="p2-h1">Primary2</h1>
+  <p class="p2-lede">Primary colour as fill, hard edges, one system on two grounds. <strong>primary2light</strong> is black ink on white paper; <strong>primary2dark</strong> is the same ink inverted onto black. Red, blue and yellow keep their jobs in both. There are no swept corners and no sinusoids: circle, square and triangle are the only shapes. Flip the toggle above and everything below follows.</p>
+  <span class="p2-spectrum" aria-hidden="true"></span>
+
+  <ul class="sc-index" aria-label="Sections">
+    <li><a href="#marks">Marks</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#labels">Labels</a></li>
+    <li><a href="#feedback">Feedback</a></li><li><a href="#dialogs">Dialogs</a></li><li><a href="#forms">Forms</a></li><li><a href="#data">Data</a></li>
+    <li><a href="#progress">Progress</a></li><li><a href="#nav">Navigation</a></li><li><a href="#activity">Activity</a></li>
+    <li><a href="#conversation">Conversation</a></li><li><a href="#workbench">Workbench</a></li><li><a href="#tokens">Tokens</a></li>
+  </ul>
+
+  <!-- both grounds at once: nested data-theme islands -->
+  <div class="sc-islands" aria-label="Both grounds side by side">
+    <div class="theme-primary2 sc-island" data-theme="primary2light">
+      <div class="p2-eyebrow">primary2light</div>
+      <div class="p2-card p2-card-hued" style="margin-top:10px">
+        <h3 class="p2-card-title">Sweep 014</h3>
+        <p style="margin:0 0 12px">Four configurations will run once the current pass finishes.</p>
+        <div class="p2-btn-row"><button class="p2-btn">Commit</button><button class="p2-btn p2-btn-outline p2-yellow">Preview</button><button class="p2-btn p2-btn-danger p2-wipe"><span>Discard</span></button></div>
+      </div>
+      <div class="p2-row" style="margin-top:14px"><span class="p2-badge p2-green">Valid</span><span class="p2-badge p2-yellow">Review</span><span class="p2-badge p2-red">Dropped</span><span class="p2-badge p2-badge-solid">Running</span></div>
+      <div class="p2-alert p2-red" style="margin-top:14px"><span class="p2-alert-title">142 rows dropped</span><span class="p2-alert-body">Schema mismatch on the third column.</span></div>
+    </div>
+    <div class="theme-primary2 sc-island" data-theme="primary2dark">
+      <div class="p2-eyebrow">primary2dark</div>
+      <div class="p2-card p2-card-hued" style="margin-top:10px">
+        <h3 class="p2-card-title">Sweep 014</h3>
+        <p style="margin:0 0 12px">Four configurations will run once the current pass finishes.</p>
+        <div class="p2-btn-row"><button class="p2-btn">Commit</button><button class="p2-btn p2-btn-outline p2-yellow">Preview</button><button class="p2-btn p2-btn-danger p2-wipe"><span>Discard</span></button></div>
+      </div>
+      <div class="p2-row" style="margin-top:14px"><span class="p2-badge p2-green">Valid</span><span class="p2-badge p2-yellow">Review</span><span class="p2-badge p2-red">Dropped</span><span class="p2-badge p2-badge-solid">Running</span></div>
+      <div class="p2-alert p2-red" style="margin-top:14px"><span class="p2-alert-title">142 rows dropped</span><span class="p2-alert-body">Schema mismatch on the third column.</span></div>
+    </div>
+  </div>
+
+  <!-- ============ MARKS ============ -->
+  <section class="sc-sec" id="marks">
+    <h2 class="p2-h2">Marks, rules, counts</h2>
+    <p class="p2-lede">Circle, square, triangle. Rules replace dark arc's sinusoid: solid, hue, dash, hatch and step. Progress can be a ring; counts can be a tally.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Marks — three shapes, one hue at a time</p>
+      <div class="p2-row" style="gap:22px">
+        <span class="p2-row" style="gap:8px"><span class="p2-dot p2-blue"></span><span class="p2-sq p2-red"></span><span class="p2-tri p2-yellow"></span></span>
+        <span class="p2-row" style="gap:8px;font-size:22px"><span class="p2-dot p2-green"></span><span class="p2-sq p2-green"></span><span class="p2-tri p2-green"></span></span>
+        <span class="p2-row" style="gap:8px;font-size:32px"><span class="p2-dot p2-grey"></span><span class="p2-sq p2-grey"></span><span class="p2-tri p2-grey"></span></span>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Rules — one hue at a time</p>
+      <div class="p2-stack" style="gap:10px">
+        <div class="p2-row" style="gap:14px;flex-wrap:nowrap"><span class="p2-meta" style="width:60px">Green</span><span class="p2-rule p2-rule-hue p2-green" style="flex:1;margin:0"></span></div>
+        <div class="p2-row" style="gap:14px;flex-wrap:nowrap"><span class="p2-meta" style="width:60px">Blue</span><span class="p2-rule p2-rule-hatch p2-blue" style="flex:1;margin:0"></span></div>
+        <div class="p2-row" style="gap:14px;flex-wrap:nowrap"><span class="p2-meta" style="width:60px">Yellow</span><span class="p2-rule p2-rule-dash p2-yellow" style="flex:1;margin:0"></span></div>
+        <div class="p2-row" style="gap:14px;flex-wrap:nowrap"><span class="p2-meta" style="width:60px">Red</span><span class="p2-rule p2-rule-step p2-red" style="flex:1;margin:0;height:16px"></span></div>
+        <div class="p2-row" style="gap:14px;flex-wrap:nowrap"><span class="p2-meta" style="width:60px">Grey</span><span class="p2-rule p2-rule-hue p2-grey" style="flex:1;margin:0"></span></div>
+        <div class="p2-row" style="gap:14px;flex-wrap:nowrap"><span class="p2-meta" style="width:60px">Ink</span><hr class="p2-rule" style="flex:1;margin:0"></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Counts — a tally in fives, or one ring per ten (the last one partial)</p>
+      <div class="p2-grid" style="--min:300px">
+        <div class="p2-stack">
+          <span class="p2-eyebrow">A — tally, grouped in fives</span>
+          <span class="p2-tally p2-blue" role="img" aria-label="23 runs"><i data-n="5"></i><i data-n="5"></i><i data-n="5"></i><i data-n="5"></i><i data-n="3"></i></span>
+          <span class="p2-tally p2-red" role="img" aria-label="12 dropped"><i data-n="5"></i><i data-n="5"></i><i data-n="2"></i></span>
+          <span class="p2-note">Countable at a glance, but the mark grows linearly and runs out of width past about 40.</span>
+        </div>
+        <div class="p2-stack">
+          <span class="p2-eyebrow">B — one ring per ten</span>
+          <span class="p2-rings" role="img" aria-label="Twenty-seven of thirty"><span class="p2-ring p2-ring-sm p2-green" style="--pct:100"></span><span class="p2-ring p2-ring-sm p2-green" style="--pct:100"></span><span class="p2-ring p2-ring-sm p2-green" style="--pct:70"></span></span>
+          <span class="p2-rings" role="img" aria-label="Four of ten"><span class="p2-ring p2-ring-sm p2-yellow" style="--pct:40"></span></span>
+          <span class="p2-note">The denominator is a fixed 10, so the arc is honest, and it stays compact.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUTTONS ============ -->
+  <section class="sc-sec" id="buttons">
+    <h2 class="p2-h2">Buttons</h2>
+    <p class="p2-lede">Hard shadow, press-in on hover. The hue modifier picks the fill; <code>-on</code> text is chosen so every pair clears 4.5:1.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Fill, outline, small, quiet, disabled</p>
+      <div class="p2-btn-row">
+        <button class="p2-btn">Commit</button>
+        <button class="p2-btn p2-red">Stop</button>
+        <button class="p2-btn p2-yellow">Review</button>
+        <button class="p2-btn p2-green">Validate</button>
+        <button class="p2-btn p2-grey">Archive</button>
+        <button class="p2-btn" disabled>Disabled</button>
+      </div>
+      <div class="p2-btn-row" style="margin-top:18px">
+        <button class="p2-btn p2-btn-outline">Preview</button>
+        <button class="p2-btn p2-btn-outline p2-red">Revert</button>
+        <button class="p2-btn p2-btn-outline p2-yellow">Hold</button>
+        <button class="p2-btn p2-btn-outline p2-green">Accept</button>
+        <button class="p2-btn p2-btn-sm">Small</button>
+        <button class="p2-btn p2-btn-sm p2-btn-outline p2-yellow">Small outline</button>
+        <button class="p2-btn p2-btn-quiet">Skip for now</button>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Discard — four ways to say "this is destructive" without shouting. Hover each.</p>
+      <div class="p2-grid" style="--min:230px">
+        <div class="p2-stack"><button class="p2-btn p2-btn-quiet p2-red">Discard</button><span class="p2-note">D3 — no box, just an underline. Reads as a link, never a peer to Commit.</span></div>
+        <div class="p2-stack"><button class="p2-btn p2-btn-danger">Discard</button><span class="p2-note">D4 — red square mark at rest; only tints on hover.</span></div>
+        <div class="p2-stack"><button class="p2-btn p2-btn-danger p2-commit">Discard</button><span class="p2-note">D5 — commits to it: fills solid red, the mark swells, the label shoves right.</span></div>
+        <div class="p2-stack"><button class="p2-btn p2-btn-danger p2-wipe"><span>Discard</span></button><span class="p2-note">D6 — the fill wipes in from the left and the mark rides it across.</span></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Split, icon, close, action and choice</p>
+      <div class="p2-btn-row" style="gap:22px">
+        <div class="p2-split"><button class="p2-btn">Run sweep</button><button class="p2-btn p2-split-toggle" aria-label="More run options" aria-haspopup="menu">▾</button></div>
+        <button class="p2-btn p2-icon-btn p2-yellow" aria-label="Add">+</button>
+        <button class="p2-btn p2-icon-btn p2-btn-outline" aria-label="Settings">⚙</button>
+        <span class="p2-sep" aria-hidden="true"></span>
+        <button class="p2-close" aria-label="Close">×</button>
+        <button class="p2-action">Analysis record…</button>
+        <button class="p2-action" disabled>Pinning…</button>
+        <span class="p2-choices" role="group" aria-label="View dimensions" data-p2-single="aria-pressed"><button class="p2-choice" aria-pressed="true">2D</button><button class="p2-choice" aria-pressed="false">3D</button></span>
+        <span class="p2-choices"><button class="p2-choice" aria-pressed="false" data-p2-toggle>Axes off</button><button class="p2-choice" aria-pressed="true" data-p2-toggle>Rotate</button></span>
+      </div>
+      <p class="p2-note" style="margin-top:12px">Action is the small bordered button used inside dense panels. Choice is its toggled twin: <code>aria-pressed="true"</code> turns it yellow.</p>
+    </div>
+  </section>
+
+  <!-- ============ SURFACES ============ -->
+  <section class="sc-sec" id="surfaces">
+    <h2 class="p2-h2">Surfaces</h2>
+    <p class="p2-lede">Cards and panels carry a 3px ink border and a hard shadow. A hue is either a top bar (card), a header (panel) or a spine (stat, alert).</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Stats</p>
+      <div class="p2-stats">
+        <div class="p2-stat p2-green"><div class="p2-stat-label">Retained</div><div class="p2-stat-value p2-num">81<small>%</small></div></div>
+        <div class="p2-stat p2-red"><div class="p2-stat-label">Dropped</div><div class="p2-stat-value p2-num">142</div></div>
+        <div class="p2-stat p2-yellow"><div class="p2-stat-label">Review</div><div class="p2-stat-value p2-num">4</div></div>
+        <div class="p2-stat p2-blue"><div class="p2-stat-label">Validated</div><div class="p2-stat-value p2-num">77</div><span class="p2-stat-icon"><span class="p2-tri p2-blue"></span></span></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Card, hued card, panel, and the flat and bare card modifiers</p>
+      <div class="p2-grid" style="--min:260px;gap:22px">
+        <div class="p2-card"><h3 class="p2-card-title">Plain card</h3><p style="margin:0">Surface, 3px ink border, 5px hard shadow. Nothing else.</p></div>
+        <div class="p2-card p2-card-hued p2-red"><h3 class="p2-card-title">Hued card</h3><p style="margin:0">A top bar carries the role; the box stays neutral.</p></div>
+        <div class="p2-panel p2-yellow"><div class="p2-panel-head"><span>Panel</span><span>3 items</span></div><div class="p2-panel-body">The header takes the hue and the text colour that clears 4.5:1 on it.</div></div>
+        <div class="p2-card p2-card-flat"><h3 class="p2-card-title">Flat card</h3><p style="margin:0">Same border, no shadow. For a card inside a card.</p></div>
+        <div class="p2-card p2-card-bare"><h3 class="p2-card-title">Bare card</h3><p style="margin:0">Border only, no fill and no shadow. Sits on any ground.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LABELS ============ -->
+  <section class="sc-sec" id="labels">
+    <h2 class="p2-h2">Labels</h2>
+    <p class="p2-lede">Badges (outline carries the hue, solid spends it), chips, keys, and two kinds of tooltip.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Badges, chips, keys</p>
+      <div class="p2-row"><span class="p2-badge">Running</span><span class="p2-badge p2-green">Valid</span><span class="p2-badge p2-yellow">Review</span><span class="p2-badge p2-red">Dropped</span><span class="p2-badge p2-grey">Archived</span></div>
+      <div class="p2-row" style="margin-top:12px"><span class="p2-badge p2-badge-solid">Running</span><span class="p2-badge p2-badge-solid p2-green">Valid</span><span class="p2-badge p2-badge-solid p2-yellow">Review</span><span class="p2-badge p2-badge-solid p2-red">Dropped</span><span class="p2-badge p2-badge-solid p2-grey">Archived</span></div>
+      <div class="p2-row" style="margin-top:16px">
+        <span class="p2-chip">PC1 <button class="p2-chip-x" aria-label="Remove PC1">×</button></span>
+        <span class="p2-chip">Cluster <button class="p2-chip-x" aria-label="Remove Cluster">×</button></span>
+        <span class="p2-avatars" role="img" aria-label="Four seats, one overflow mark"><span class="p2-avatar p2-avatar-xs p2-blue">OP</span><span class="p2-avatar p2-avatar-xs p2-red">SY</span><span class="p2-avatar p2-avatar-xs p2-yellow">RV</span><span class="p2-avatar p2-avatar-xs p2-grey">+3</span></span>
+        <span class="p2-avatar p2-avatar-round p2-green" title="Round avatar — a circle is one of the three shapes">AI</span>
+        <span><span class="p2-kbd">⌘</span> <span class="p2-kbd">↵</span> run the sweep</span>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Tooltips — a CSS-only <code>.p2-tip</code> and the button-based <code>.p2-infotip</code> (hover, focus, or click to pin; Esc closes)</p>
+      <div class="p2-row" style="gap:36px;padding-top:40px">
+        <span>What counts as <span class="p2-tip" tabindex="0" data-tip="A row survives every filter in the pass and is written to the output manifest.">retained</span>?</span>
+        <span>Axis scale<span class="p2-infotip"><button type="button" class="p2-infotip-btn" aria-label="About axis scale" aria-describedby="tip-axis" aria-expanded="false">i</button><span role="tooltip" id="tip-axis" class="p2-infotip-pop"><strong>Axis scale</strong>Cube forces equal axes; true scale keeps the data's own proportions.</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEEDBACK ============ -->
+  <section class="sc-sec" id="feedback">
+    <h2 class="p2-h2">Feedback</h2>
+    <p class="p2-lede">Alerts keep the box neutral and let a strip state the role. Toasts take a tone (<code>data-tone</code>) and announce themselves politely, or as an alert for errors.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Alerts</p>
+      <div class="p2-stack">
+        <div class="p2-alert p2-blue" role="status"><span class="p2-alert-title">Sweep queued</span><span class="p2-alert-body">Four configurations will run once the current pass finishes.</span></div>
+        <div class="p2-alert p2-green" role="status"><span class="p2-alert-title">Contrast passes</span><span class="p2-alert-body">Every text pair clears 4.5:1 against the ground.</span></div>
+        <div class="p2-alert p2-yellow" role="status"><span class="p2-alert-title">Four items need review</span><span class="p2-alert-body">Held back because the denominator could not be resolved.</span></div>
+        <div class="p2-alert p2-red" role="alert"><span class="p2-alert-title">142 rows dropped</span><span class="p2-alert-body">Schema mismatch on the third column. Nothing was written.</span></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Banner</p>
+      <div class="p2-banner p2-yellow"><div class="p2-banner-text"><div class="p2-banner-title">Four runs are awaiting review</div><div class="p2-banner-body">They will expire in 48 hours unless validated or archived.</div></div><button class="p2-btn p2-btn-sm">Review</button><button class="p2-close" aria-label="Dismiss banner" data-p2-close>×</button></div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Toast — inline, one per tone. Dismiss one, or raise a floating one.</p>
+      <div class="p2-stack" style="max-width:520px">
+        <div class="p2-toast" data-tone="info" role="status" aria-atomic="true"><span class="p2-toast-icon" aria-hidden="true">i</span><span class="p2-toast-body"><span class="p2-toast-title">Updating analysis</span><span class="p2-toast-text">Extracting factors from 1,204 rows.</span></span><button class="p2-toast-dismiss" aria-label="Dismiss notification">×</button></div>
+        <div class="p2-toast" data-tone="success" role="status" aria-atomic="true"><span class="p2-toast-icon" aria-hidden="true">✓</span><span class="p2-toast-body"><span class="p2-toast-title">Manifest accepted</span><span class="p2-toast-text">77 rows validated, 0 dropped.</span></span><button class="p2-toast-dismiss" aria-label="Dismiss notification">×</button></div>
+        <div class="p2-toast" data-tone="error" role="alert" aria-atomic="true"><span class="p2-toast-icon" aria-hidden="true">!</span><span class="p2-toast-body"><span class="p2-toast-title">Could not prepare checksums</span><span class="p2-toast-text">Use a secure browser context (HTTPS or localhost) and retry.</span></span><button class="p2-toast-dismiss" aria-label="Dismiss notification">×</button></div>
+      </div>
+      <div class="p2-btn-row" style="margin-top:16px"><button class="p2-btn p2-btn-sm" data-sc-toast="success">Show floating toast</button><button class="p2-btn p2-btn-sm p2-btn-outline p2-red" data-sc-toast="error">Show error toast</button></div>
+    </div>
+  </section>
+
+  <!-- ============ DIALOGS ============ -->
+  <section class="sc-sec" id="dialogs">
+    <h2 class="p2-h2">Dialogs, sheets, drawers</h2>
+    <p class="p2-lede">The same dialog works on a native <code>&lt;dialog&gt;</code> (focus is trapped by the browser) or inside a <code>.p2-scrim</code>. The header takes the hue; a section title takes the hue as ink.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Native dialog — with the dialog's own tabs and section titles</p>
+      <button class="p2-btn" data-p2-open="#dlg-about">Open about dialog</button>
+      <dialog class="p2-dialog" id="dlg-about" aria-labelledby="dlg-about-t">
+        <div class="p2-dialog-head"><h2 class="p2-dialog-title" id="dlg-about-t">About Scatter Lab</h2><button class="p2-close" aria-label="Close" data-p2-close>×</button></div>
+        <div class="p2-dialog-body">
+          <div class="p2-dialog-tabs" role="tablist" aria-label="About sections">
+            <button class="p2-tab" role="tab" id="ab-t1" aria-selected="true" aria-controls="ab-p1">Defaults &amp; trade-offs</button>
+            <button class="p2-tab" role="tab" id="ab-t2" aria-selected="false" aria-controls="ab-p2" tabindex="-1">Item assessment</button>
+            <button class="p2-tab" role="tab" id="ab-t3" aria-selected="false" aria-controls="ab-p3" tabindex="-1">Methods reference</button>
+          </div>
+          <section id="ab-p1" role="tabpanel" aria-labelledby="ab-t1" class="p2-stack"><h3 class="p2-section-title">What the app did for you</h3><p style="margin:0">Missing values are dropped pairwise unless you choose FIML. Ordinal items use polychoric correlations.</p></section>
+          <section id="ab-p2" role="tabpanel" aria-labelledby="ab-t2" class="p2-stack" hidden><h3 class="p2-section-title">How selected items are assessed</h3><p style="margin:0">Each item is profiled in the current fitting sample before a method is suggested.</p></section>
+          <section id="ab-p3" role="tabpanel" aria-labelledby="ab-t3" class="p2-stack" hidden><h3 class="p2-section-title">Methods reference</h3><p style="margin:0">Extraction: MINRES, ML, WLSMV. Rotation: varimax, oblimin, geomin.</p></section>
+        </div>
+      </dialog>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Scoped overlays — a consent gate (warning hue) and a computation-inspector sheet. The overlay is scoped to the dashed frame so it can sit on this page; in an app add <code>.p2-scrim-fixed</code> or <code>.p2-sheet-fixed</code> to pin it to the viewport.</p>
+      <div class="p2-btn-row" style="margin-bottom:12px"><button class="p2-btn p2-yellow" data-p2-open="#scrim-consent">Open consent dialog</button><button class="p2-btn p2-btn-outline" data-p2-open="#sheet-demo">Open inspector sheet</button></div>
+      <div class="p2-stage" style="min-height:360px">
+        <p style="margin:18px" class="p2-muted">Workbench behind the overlay…</p>
+        <div class="p2-scrim" id="scrim-consent" hidden>
+          <div class="p2-dialog p2-yellow" role="dialog" aria-modal="true" aria-labelledby="consent-t">
+            <div class="p2-dialog-head"><h2 class="p2-dialog-title" id="consent-t"><span class="p2-tri" style="--hue:var(--p2-on-yellow)" aria-hidden="true"></span> This will change your workspace</h2></div>
+            <div class="p2-dialog-body">
+              <p style="margin:0">The walkthrough opens Iris for PCA and clustering, then a synthetic survey for EFA. Your dataset <strong>survey_2026.csv</strong> stays loaded, but anything not saved to a workspace lives only in this tab.</p>
+              <div class="p2-callout"><span class="p2-callout-title">Save a workspace first (recommended)</span>
+                <div class="p2-row" style="flex-wrap:nowrap;gap:8px"><input class="p2-input" aria-label="Workspace name" placeholder="Workspace name"><button class="p2-btn p2-btn-sm" style="flex:none">Save</button></div>
+              </div>
+            </div>
+            <div class="p2-dialog-foot"><button class="p2-btn p2-btn-quiet p2-btn-sm" data-p2-close>Cancel</button><button class="p2-btn p2-yellow" data-p2-close data-p2-autofocus>Start walkthrough</button></div>
+          </div>
+        </div>
+        <aside class="p2-sheet" id="sheet-demo" aria-labelledby="sheet-t" hidden>
+          <div class="p2-sheet-head"><div><h2 class="p2-sheet-title" id="sheet-t">Computation inspector</h2><p class="p2-note" style="margin:0">Background jobs · dashboard remains interactive</p></div><button class="p2-btn p2-btn-sm p2-btn-outline" data-p2-close>Close</button></div>
+          <div class="p2-sheet-body">
+            <div class="p2-row"><strong>completed</strong><span>2.41 s</span><span class="p2-muted">wasm / float64</span><button class="p2-btn p2-btn-sm p2-btn-outline" style="margin-left:auto">Export diagnostics</button></div>
+            <div class="p2-choices" role="group" aria-label="Inspector views" data-p2-single="aria-pressed"><button class="p2-choice" aria-pressed="true">Timeline</button><button class="p2-choice" aria-pressed="false">Diagnostics</button><button class="p2-choice" aria-pressed="false">Logs</button></div>
+            <dl class="p2-dl"><dt>Analysis</dt><dd>EFA · minres · oblimin</dd><dt>Sample</dt><dd>development · 842 fitting / 1,204 eligible rows</dd><dt>Workers</dt><dd>3 active / 4 created</dd></dl>
+            <div class="p2-table-wrap p2-table-plain"><table class="p2-table p2-table-dense"><thead><tr><th>Stage</th><th class="p2-num">Wall time</th></tr></thead><tbody>
+              <tr><td>Correlations<div class="p2-duration" style="width:62%"></div></td><td class="p2-num">1.50 s</td></tr>
+              <tr><td>Extraction<div class="p2-duration p2-yellow" style="width:28%"></div></td><td class="p2-num">0.68 s</td></tr>
+              <tr><td>Rotation<div class="p2-duration p2-green" style="width:9%"></div></td><td class="p2-num">0.23 s</td></tr></tbody></table></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Pull-tab drawers (Notes, View) with a grip you can drag or arrow-key, and a resize divider</p>
+      <div class="p2-stage" style="min-height:240px">
+        <div class="p2-drawer" style="--p2-top:8%">
+          <div class="p2-drawer-anchor">
+            <button type="button" class="p2-drawer-tab" aria-expanded="false" aria-controls="notes-panel" title="Open notes to add observations">Notes <span class="p2-sign" aria-hidden="true"></span></button>
+            <div class="p2-grip" role="slider" tabindex="0" aria-label="Move Notes" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" aria-valuetext="8% from the top" title="Move Notes up or down. Use the arrow keys or drag."></div>
+          </div>
+          <div class="p2-drawer-panel" id="notes-panel" hidden><textarea class="p2-textarea" aria-label="Notes" placeholder="Add observations here…"></textarea></div>
+        </div>
+        <div class="p2-drawer" data-edge="left" style="--p2-top:8%">
+          <div class="p2-drawer-anchor"><button type="button" class="p2-drawer-tab" aria-expanded="false" aria-controls="view-panel">View <span class="p2-sign" aria-hidden="true"></span></button></div>
+          <section class="p2-drawer-panel" id="view-panel" aria-label="Live view settings" hidden>
+            <div class="p2-choices" role="group" aria-label="View dimensions" data-p2-single="aria-pressed"><button class="p2-choice" aria-pressed="true">2D</button><button class="p2-choice" aria-pressed="false">3D</button></div>
+            <div class="p2-choices"><button class="p2-choice" aria-pressed="true" data-p2-toggle>Axes on</button></div>
+            <details class="p2-details"><summary>Axis labels</summary><label class="p2-row" style="flex-wrap:nowrap;gap:6px"><span style="width:14px">X</span><input class="p2-input p2-input-sm" aria-label="X axis label" placeholder="PC1"></label></details>
+            <button class="p2-action" style="width:100%">Pin view</button>
+          </section>
+        </div>
+      </div>
+      <div class="sc-split" style="margin-top:18px">
+        <div id="sc-side"><div class="p2-eyebrow">Controls</div><p class="p2-note" style="margin:6px 0 0">Drag the divider, or focus it and use ← → Home End.</p></div>
+        <div class="p2-divider" role="separator" tabindex="0" aria-label="Control panel width" aria-orientation="vertical" aria-valuemin="120" aria-valuemax="420" aria-valuenow="200" aria-valuetext="200 pixels" data-p2-resizes="#sc-side"></div>
+        <div><div class="p2-eyebrow">Plot</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMS ============ -->
+  <section class="sc-sec" id="forms">
+    <h2 class="p2-h2">Forms</h2>
+    <p class="p2-lede">Two-pixel ink borders; focus lifts a hard shadow in the hue and adds a visible focus ring. Native <code>:checked</code>, <code>:disabled</code> and <code>aria-invalid</code> drive state, so no script is involved.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Fields</p>
+      <div class="p2-grid" style="--min:240px;gap:18px">
+        <div class="p2-field"><label class="p2-label" for="f-run">Run label</label><input class="p2-input" id="f-run" value="sweep-014" aria-describedby="f-run-h"><span class="p2-help" id="f-run-h">Lowercase, no spaces.</span></div>
+        <div class="p2-field"><label class="p2-label" for="f-seed">Seeds</label><input class="p2-input" id="f-seed" value="four" aria-invalid="true" aria-describedby="f-seed-e"><span class="p2-error" id="f-seed-e">“four” is not an integer.</span></div>
+        <div class="p2-field"><label class="p2-label" for="f-strat">Strategy</label><select class="p2-select" id="f-strat"><option>Grid</option><option>Random</option><option>Bayesian</option></select></div>
+        <div class="p2-field"><label class="p2-label" for="f-dis">Disabled</label><input class="p2-input" id="f-dis" value="Locked until Development" disabled></div>
+        <div class="p2-field" style="grid-column:1 / -1"><label class="p2-label" for="f-notes">Notes</label><textarea class="p2-textarea" id="f-notes" placeholder="Add observations here…"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Checkboxes, radios, fieldsets</p>
+      <div class="p2-grid" style="--min:250px;gap:18px">
+        <div class="p2-stack" style="gap:9px">
+          <label class="p2-option"><input type="checkbox" class="p2-check" checked> Retain intermediates</label>
+          <label class="p2-option"><input type="checkbox" class="p2-check p2-yellow" checked> Notify on drop</label>
+          <label class="p2-option"><input type="checkbox" class="p2-check"> Validate first</label>
+          <label class="p2-option"><input type="checkbox" class="p2-check" data-indeterminate> Select all (some)</label>
+          <label class="p2-option"><input type="checkbox" class="p2-check" disabled> Disabled</label>
+        </div>
+        <fieldset class="p2-fieldset"><legend>Extraction</legend>
+          <div class="p2-stack" style="gap:8px">
+            <label class="p2-option"><input type="radio" class="p2-radio" name="sc-ext" checked> MINRES</label>
+            <label class="p2-option"><input type="radio" class="p2-radio" name="sc-ext"> Maximum likelihood</label>
+            <label class="p2-option"><input type="radio" class="p2-radio" name="sc-ext" disabled> WLSMV (ordinal only)</label>
+          </div>
+        </fieldset>
+        <fieldset class="p2-fieldset"><legend>Compute backend</legend>
+          <div class="p2-stack" style="gap:8px">
+            <label class="p2-option p2-red"><input type="radio" class="p2-radio" name="sc-be" checked> Worker pool</label>
+            <label class="p2-option p2-red"><input type="radio" class="p2-radio" name="sc-be"> Main thread</label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Switches, slider, stepper, search</p>
+      <div class="p2-grid" style="--min:250px;gap:22px">
+        <div class="p2-stack" style="gap:12px">
+          <label class="p2-switch"><input type="checkbox" role="switch" checked><span class="p2-switch-track" aria-hidden="true"></span>Retain intermediates<span class="p2-switch-state"></span></label>
+          <label class="p2-switch p2-yellow"><input type="checkbox" role="switch"><span class="p2-switch-track" aria-hidden="true"></span>Notify on drop<span class="p2-switch-state"></span></label>
+          <label class="p2-switch p2-green"><input type="checkbox" role="switch" checked><span class="p2-switch-track" aria-hidden="true"></span>Validate first<span class="p2-switch-state"></span></label>
+          <label class="p2-switch"><input type="checkbox" role="switch" disabled><span class="p2-switch-track" aria-hidden="true"></span>Write immediately<span class="p2-switch-state"></span></label>
+        </div>
+        <div class="p2-stack" style="gap:14px">
+          <div class="p2-field"><label class="p2-label" for="sc-th">Threshold</label><input class="p2-range" id="sc-th" type="range" min="0" max="100" value="64" style="--pct:64"></div>
+          <div class="p2-field"><span class="p2-label" id="sc-w-l">Parallel workers</span>
+            <div class="p2-stepper" role="group" aria-labelledby="sc-w-l"><button type="button" data-step="-1" aria-label="Fewer workers">−</button><input value="4" min="1" max="8" aria-label="Workers" inputmode="numeric"><button type="button" data-step="1" aria-label="More workers">+</button></div></div>
+          <label class="p2-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="8" height="8"/><path d="M9 9l5 5"/></svg><input type="search" placeholder="Filter runs" aria-label="Filter runs"><button type="button" aria-label="Clear filter">×</button></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Dropzone</p>
+      <label class="p2-drop" style="max-width:420px"><strong>Drop a run manifest</strong><span class="p2-muted">JSON or CSV, up to 20 MB</span><input type="file" class="p2-sr"></label>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Dense panel form — the dataset-split controls, as the workbench uses them</p>
+      <div class="p2-stack" style="max-width:420px;font-size:12px">
+        <label class="p2-field"><span class="p2-label">Split method</span><select class="p2-select p2-input-sm" aria-label="Split method"><option>Create random split</option><option>Use existing split column</option></select></label>
+        <div class="p2-field-grid">
+          <label class="p2-field"><span class="p2-label">Development (%)</span><input class="p2-input p2-input-sm" type="number" min="1" max="99" step="1" value="70" aria-label="Development percentage"></label>
+          <label class="p2-field"><span class="p2-label">Random seed</span><input class="p2-input p2-input-sm" type="number" step="1" value="2026" aria-label="Split random seed"></label>
+        </div>
+        <details class="p2-details"><summary>Group and stratify</summary>
+          <div class="p2-field-grid"><label class="p2-field"><span class="p2-label">Keep groups together</span><select class="p2-select p2-input-sm" aria-label="Split group column"><option>None</option><option>site</option></select></label><label class="p2-field"><span class="p2-label">Stratify by</span><select class="p2-select p2-input-sm" aria-label="Split stratum column"><option>None</option><option>cohort</option></select></label></div>
+        </details>
+        <p class="p2-note" style="margin:0">About 843 development / 361 holdout rows. Switch to Development after creating the split. Full and Holdout stay locked until you explicitly unlock them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATA ============ -->
+  <section class="sc-sec" id="data">
+    <h2 class="p2-h2">Data</h2>
+    <p class="p2-lede">The header row is ink on paper (inverted, in dark). A selected row takes a yellow spine; sortable headers announce direction with <code>aria-sort</code>.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Table — every cell is data</p>
+      <div class="p2-table-wrap"><table class="p2-table">
+        <caption class="p2-sr">Sweep runs</caption>
+        <thead><tr><th scope="col" aria-sort="ascending">Run</th><th scope="col">State</th><th scope="col" class="p2-num" aria-sort="none">Retained</th><th scope="col" class="p2-num">Δ</th></tr></thead>
+        <tbody>
+          <tr><td>sweep-011</td><td><span class="p2-badge p2-green">Valid</span></td><td class="p2-num">1,180</td><td class="p2-num p2-up">12</td></tr>
+          <tr aria-selected="true"><td>sweep-012</td><td><span class="p2-badge p2-yellow">Review</span></td><td class="p2-num">1,046</td><td class="p2-num p2-down">34</td></tr>
+          <tr><td>sweep-013</td><td><span class="p2-badge p2-red">Dropped</span></td><td class="p2-num">904</td><td class="p2-num p2-down">142</td></tr>
+          <tr><td>sweep-014</td><td><span class="p2-badge">Running</span></td><td class="p2-num">—</td><td class="p2-num p2-muted">—</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Fit summary and definition list</p>
+      <div class="p2-stack" style="gap:16px">
+        <section class="p2-fit" aria-label="Fit and uncertainty">
+          <div class="p2-fit-head">
+            <p class="p2-fit-title">WLSMV fit</p>
+            <dl class="p2-fit-metrics"><div><dt>Scaled χ²</dt><dd>48.213</dd></div><div><dt>df</dt><dd>25</dd></div><div><dt>p</dt><dd>&lt; .001</dd></div><div><dt>RMS residual</dt><dd>0.031</dd></div></dl>
+            <span class="p2-fit-note">Robust SE · full rotation</span>
+          </div>
+          <details class="p2-details" style="margin-top:8px"><summary>Correction and numerical details</summary><p style="margin:0">Uncorrected weighted statistic <strong class="p2-num">52.884112</strong>; scaling <strong class="p2-num">1.0969</strong>; shift <strong class="p2-num">0.7412</strong>.</p></details>
+        </section>
+        <dl class="p2-dl" style="max-width:520px"><dt>Analysis</dt><dd>EFA · minres · oblimin</dd><dt>Sample</dt><dd>development · 842 fitting / 1,204 eligible rows</dd><dt>Missing data</dt><dd>FIML · 3 missingness patterns</dd><dt>Fingerprint</dt><dd>9f2c…e41a</dd></dl>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Chart — plain SVG using the same hues (bars blue, observed red, reference dashed yellow)</p>
+      <div style="max-width:560px">
+<svg class="p2-chart" viewBox="0 0 360 172" role="img" aria-label="Histogram of shuffled-data eigenvalues for factor 1, with the observed value and the 95th percentile marked">
+  <line class="p2-gridline" x1="36" x2="348" y1="136.0" y2="136.0"/><text x="30" y="139.0" text-anchor="end">0</text>
+  <line class="p2-gridline" x1="36" x2="348" y1="100.4" y2="100.4"/><text x="30" y="103.4" text-anchor="end">10</text>
+  <line class="p2-gridline" x1="36" x2="348" y1="64.8" y2="64.8"/><text x="30" y="67.8" text-anchor="end">20</text>
+  <line class="p2-gridline" x1="36" x2="348" y1="29.1" y2="29.1"/><text x="30" y="32.1" text-anchor="end">30</text>
+  <text x="36" y="12">Permutations</text>
+  <rect class="p2-bar" x="36.5" y="128.9" width="24.6" height="7.1"/>
+  <rect class="p2-bar" x="62.5" y="118.2" width="24.6" height="17.8"/>
+  <rect class="p2-bar" x="88.5" y="96.8" width="24.6" height="39.2"/>
+  <rect class="p2-bar" x="114.5" y="68.3" width="24.6" height="67.7"/>
+  <rect class="p2-bar" x="140.5" y="39.8" width="24.6" height="96.2"/>
+  <rect class="p2-bar" x="166.5" y="25.6" width="24.6" height="110.4"/>
+  <rect class="p2-bar" x="192.5" y="50.5" width="24.6" height="85.5"/>
+  <rect class="p2-bar" x="218.5" y="82.6" width="24.6" height="53.4"/>
+  <rect class="p2-bar" x="244.5" y="107.5" width="24.6" height="28.5"/>
+  <rect class="p2-bar" x="270.5" y="121.8" width="24.6" height="14.2"/>
+  <rect class="p2-bar" x="296.5" y="128.9" width="24.6" height="7.1"/>
+  <rect class="p2-bar" x="322.5" y="132.4" width="24.6" height="3.6"/>
+  <line class="p2-axis" x1="36" x2="348" y1="136" y2="136"/>
+  <line class="p2-ref" x1="241.9" x2="241.9" y1="22" y2="136"/>
+  <line class="p2-obs" x1="298.1" x2="298.1" y1="22" y2="136"/>
+  <line class="p2-axis" x1="36.0" x2="36.0" y1="136" y2="140"/><text x="36.0" y="152" text-anchor="start">1.0</text>
+  <line class="p2-axis" x1="192.0" x2="192.0" y1="136" y2="140"/><text x="192.0" y="152" text-anchor="middle">1.6</text>
+  <line class="p2-axis" x1="348.0" x2="348.0" y1="136" y2="140"/><text x="348.0" y="152" text-anchor="end">2.2</text>
+  <text x="192" y="167" text-anchor="middle">Factor eigenvalue</text>
+</svg>
+        <div class="p2-legend"><span><i class="p2-swatch"></i>Shuffled-data distribution</span><span><i class="p2-swatch p2-swatch-obs" style="width:14px"></i>Observed <b>1.92</b></span><span><i class="p2-swatch p2-swatch-ref" style="width:14px"></i>95th percentile <b>1.76</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="sc-sec" id="progress">
+    <h2 class="p2-h2">Progress</h2>
+    <p class="p2-lede">Continuous bars move in whole steps (mechanical, not eased). Stage progress describes the current stage, never the whole job; if no fraction is known it says "Working…".</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Bars — one hue each, and the stage readout with a determinate and an indeterminate state</p>
+      <div class="p2-stack" style="gap:14px;max-width:560px">
+        <div class="p2-progress-row p2-green"><div class="p2-progress-label"><span>Retained</span><span>81%</span></div><div class="p2-progress" style="--pct:81" role="progressbar" aria-label="Retained" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81"></div></div>
+        <div class="p2-progress-row p2-red"><div class="p2-progress-label"><span>Dropped</span><span>14%</span></div><div class="p2-progress p2-progress-striped" style="--pct:14" role="progressbar" aria-label="Dropped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14"></div></div>
+        <div class="p2-progress-row p2-yellow"><div class="p2-progress-label"><span>Review</span><span>0%</span></div><div class="p2-progress" style="--pct:0" role="progressbar" aria-label="Review" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+        <hr class="p2-rule" style="margin:2px 0">
+        <div class="p2-progress-row"><div class="p2-progress-label"><span>Extracting factors</span><span>Stage 62%</span></div><div class="p2-progress" style="--pct:62" role="progressbar" aria-label="Updating analysis: Extracting factors" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="Extracting factors, 62% of this stage"></div></div>
+        <div class="p2-progress-row p2-blue"><div class="p2-progress-label"><span>Upload (small, width-driven fill)</span><span>40%</span></div><div class="p2-progress p2-progress-sm" role="progressbar" aria-label="Upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="p2-progress-fill" style="width:40%"></span></div></div>
+        <div class="p2-progress-row"><div class="p2-progress-label"><span>Estimating trace</span><span>Working…</span></div><div class="p2-progress" data-indeterminate role="progressbar" aria-label="Updating analysis: Estimating trace" aria-valuetext="Estimating trace, progress unavailable"></div></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Live — start the continuous fill (yellow turns green on completion), or step the stage</p>
+      <div class="p2-stack" style="gap:14px;max-width:560px">
+        <div class="p2-progress-row" id="sc-live"><div class="p2-progress-label"><span id="sc-live-l">Idle</span><span id="sc-live-p">0%</span></div><div class="p2-progress p2-yellow" id="sc-live-bar" style="--pct:0" role="progressbar" aria-label="Live run" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+        <div class="p2-btn-row"><button class="p2-btn p2-btn-sm" id="sc-live-go">Start</button><button class="p2-btn p2-btn-sm p2-btn-outline" id="sc-live-reset">Reset</button></div>
+        <div class="p2-row" style="gap:10px;flex-wrap:nowrap">
+          <button class="p2-btn p2-btn-sm p2-btn-outline p2-icon-btn" id="sc-st-prev" aria-label="Previous stage">◀</button>
+          <div style="flex:1;min-width:0"><div class="p2-progress-label"><span>Stage</span><span id="sc-st-l">5/8</span></div><div class="p2-steps" id="sc-steps" role="img" aria-label="Stage 5 of 8"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-current"></i><i></i><i></i><i></i></div></div>
+          <button class="p2-btn p2-btn-sm p2-btn-outline p2-icon-btn" id="sc-st-next" aria-label="Next stage">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Rings</p>
+      <div class="p2-row" style="gap:22px">
+        <span class="p2-ring p2-green" style="--pct:81" role="img" aria-label="81 percent retained"><span>81%</span></span>
+        <span class="p2-ring p2-yellow" style="--pct:55" role="img" aria-label="55 percent"><span>55</span></span>
+        <span class="p2-ring p2-red" style="--pct:14" role="img" aria-label="14 percent"><span>14</span></span>
+        <span class="p2-ring" style="--pct:100;--size:90px" role="img" aria-label="Complete"><span>Done</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NAVIGATION ============ -->
+  <section class="sc-sec" id="nav">
+    <h2 class="p2-h2">Navigation</h2>
+    <p class="p2-lede">Selected means yellow for tabs and choices, the hue for segmented controls and navigation. Disclosures use native <code>&lt;details&gt;</code>.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Tabs and segmented control</p>
+      <div class="p2-grid" style="--min:300px;gap:24px">
+        <div>
+          <div class="p2-tabs" role="tablist" aria-label="Result views">
+            <button class="p2-tab" role="tab" id="rt-1" aria-selected="true" aria-controls="rp-1">Pattern</button>
+            <button class="p2-tab" role="tab" id="rt-2" aria-selected="false" aria-controls="rp-2" tabindex="-1">Structure</button>
+            <button class="p2-tab" role="tab" id="rt-3" aria-selected="false" aria-controls="rp-3" tabindex="-1">Scores</button>
+          </div>
+          <div class="p2-tabpanel" id="rp-1" role="tabpanel" aria-labelledby="rt-1">Each row is a survey item. Look for the loading farthest from zero.</div>
+          <div class="p2-tabpanel" id="rp-2" role="tabpanel" aria-labelledby="rt-2" hidden>Structure shows each item's loading, uniqueness and communality.</div>
+          <div class="p2-tabpanel" id="rp-3" role="tabpanel" aria-labelledby="rt-3" hidden>Scores are saved into the dataset and opened as a scatterplot.</div>
+        </div>
+        <div class="p2-stack" style="gap:14px;align-content:start">
+          <div class="p2-seg" role="group" aria-label="Scale" data-p2-single="aria-pressed"><button aria-pressed="true">Linear</button><button aria-pressed="false">Log</button><button aria-pressed="false">Symlog</button></div>
+          <div class="p2-seg p2-green" role="group" aria-label="Partition" data-p2-single="aria-pressed"><button aria-pressed="false">Full</button><button aria-pressed="true">Development</button><button aria-pressed="false">Holdout</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Accordion — the open row takes a blue spine</p>
+      <div class="p2-acc" style="max-width:640px">
+        <details class="p2-acc-item" open><summary>What counts as retained?</summary><div class="p2-acc-body">A row survives every filter in the pass and is written to the output manifest.</div></details>
+        <details class="p2-acc-item"><summary>Why was a run dropped?</summary><div class="p2-acc-body">Rows are dropped when a schema check fails; the alert names the column.</div></details>
+        <details class="p2-acc-item"><summary>Can I undo a discard?</summary><div class="p2-acc-body">Not once written. Preview first, then commit.</div></details>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Breadcrumb, navigation, file tree</p>
+      <nav class="p2-crumbs" aria-label="Breadcrumb" style="margin-bottom:20px"><a href="#nav">Lab</a><span aria-hidden="true">/</span><a href="#nav">Sweeps</a><span aria-hidden="true">/</span><span aria-current="page">sweep-014</span></nav>
+      <div class="p2-grid" style="--min:240px;gap:24px">
+        <nav class="p2-nav" aria-label="Sections" data-p2-single="aria-current"><button class="p2-nav-item" aria-current="page">Runs <span class="p2-badge p2-badge-solid p2-yellow">4</span></button><button class="p2-nav-item">Datasets</button><button class="p2-nav-item">Workspaces</button><button class="p2-nav-item">Settings</button></nav>
+        <div class="p2-stack" style="align-content:start;gap:16px">
+          <nav class="p2-nav p2-nav-h p2-blue" aria-label="Pages" data-p2-single="aria-current"><button class="p2-nav-item" aria-current="page">Overview</button><button class="p2-nav-item">Detail</button><button class="p2-nav-item">Export</button></nav>
+          <div class="p2-tree" role="tree" aria-label="Workspace files">
+            <details open><summary>sweeps</summary><div><details open><summary>sweep-014</summary><div><div class="p2-tree-leaf" role="treeitem">manifest.json</div><div class="p2-tree-leaf" role="treeitem">rows.csv</div></div></details><div class="p2-tree-leaf" role="treeitem">sweep-013.json</div></div></details>
+            <div class="p2-tree-leaf" role="treeitem">README.md</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Overflow menu — Esc closes, arrows move, Enter chooses</p>
+      <div class="p2-menu-anchor">
+        <button class="p2-btn p2-btn-outline" data-p2-menu aria-haspopup="menu" aria-expanded="false">Run options ▾</button>
+        <div class="p2-menu" role="menu" hidden>
+          <button class="p2-menu-item" role="menuitem">Rerun <span class="p2-menu-keys"><span class="p2-kbd">⌘</span><span class="p2-kbd">R</span></span></button>
+          <button class="p2-menu-item" role="menuitem">Duplicate <span class="p2-menu-keys"><span class="p2-kbd">⌘</span><span class="p2-kbd">D</span></span></button>
+          <button class="p2-menu-item" role="menuitem" disabled>Export… <span class="p2-menu-keys"><span class="p2-kbd">⌘</span><span class="p2-kbd">E</span></span></button>
+          <div class="p2-menu-sep" role="separator"></div>
+          <button class="p2-menu-item p2-danger" role="menuitem">Discard run</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Pagination and date</p>
+      <div class="p2-grid" style="--min:300px;gap:28px">
+        <nav class="p2-pages" aria-label="Pagination" data-p2-single="aria-current"><button class="p2-page" data-p2-skip aria-label="Previous page" disabled>◀</button><button class="p2-page" aria-current="page">1</button><button class="p2-page">2</button><button class="p2-page">3</button><span class="p2-page-gap" aria-hidden="true">…</span><button class="p2-page">9</button><button class="p2-page" data-p2-skip aria-label="Next page">▶</button></nav>
+        <div class="p2-cal">
+          <div class="p2-cal-head"><button class="p2-btn p2-btn-sm p2-btn-outline p2-icon-btn" aria-label="Previous month">◀</button><span class="p2-cal-title" aria-live="polite">December 2026</span><button class="p2-btn p2-btn-sm p2-btn-outline p2-icon-btn" aria-label="Next month">▶</button></div>
+          <div class="p2-cal-grid" role="group" aria-label="December 2026" data-p2-single="aria-pressed">
+          <span class="p2-cal-dow" aria-hidden="true">S</span>
+          <span class="p2-cal-dow" aria-hidden="true">M</span>
+          <span class="p2-cal-dow" aria-hidden="true">T</span>
+          <span class="p2-cal-dow" aria-hidden="true">W</span>
+          <span class="p2-cal-dow" aria-hidden="true">T</span>
+          <span class="p2-cal-dow" aria-hidden="true">F</span>
+          <span class="p2-cal-dow" aria-hidden="true">S</span>
+          <span class="p2-cal-blank"></span>
+          <span class="p2-cal-blank"></span>
+          <button class="p2-cal-day" aria-label="Tuesday, December 1" aria-pressed="false">1</button>
+          <button class="p2-cal-day" aria-label="Wednesday, December 2" aria-pressed="false">2</button>
+          <button class="p2-cal-day" aria-label="Thursday, December 3" aria-pressed="false">3</button>
+          <button class="p2-cal-day" aria-label="Friday, December 4" aria-pressed="false">4</button>
+          <button class="p2-cal-day" aria-label="Saturday, December 5" aria-pressed="false">5</button>
+          <button class="p2-cal-day" aria-label="Sunday, December 6" aria-pressed="false">6</button>
+          <button class="p2-cal-day" aria-label="Monday, December 7" aria-pressed="false">7</button>
+          <button class="p2-cal-day" aria-label="Tuesday, December 8" aria-pressed="false">8</button>
+          <button class="p2-cal-day" aria-label="Wednesday, December 9" aria-pressed="false">9</button>
+          <button class="p2-cal-day" aria-label="Thursday, December 10" aria-pressed="false">10</button>
+          <button class="p2-cal-day" aria-label="Friday, December 11" aria-pressed="false">11</button>
+          <button class="p2-cal-day" aria-label="Saturday, December 12" aria-pressed="false">12</button>
+          <button class="p2-cal-day" aria-label="Sunday, December 13" aria-pressed="false">13</button>
+          <button class="p2-cal-day" aria-label="Monday, December 14" aria-current="date" aria-pressed="false">14</button>
+          <button class="p2-cal-day" aria-label="Tuesday, December 15" aria-pressed="false">15</button>
+          <button class="p2-cal-day" aria-label="Wednesday, December 16" aria-pressed="false">16</button>
+          <button class="p2-cal-day" aria-label="Thursday, December 17" aria-pressed="false">17</button>
+          <button class="p2-cal-day" aria-label="Friday, December 18" aria-pressed="true">18</button>
+          <button class="p2-cal-day" aria-label="Saturday, December 19" aria-pressed="false">19</button>
+          <button class="p2-cal-day" aria-label="Sunday, December 20" aria-pressed="false">20</button>
+          <button class="p2-cal-day" aria-label="Monday, December 21" aria-pressed="false">21</button>
+          <button class="p2-cal-day" aria-label="Tuesday, December 22" aria-pressed="false">22</button>
+          <button class="p2-cal-day" aria-label="Wednesday, December 23" aria-pressed="false">23</button>
+          <button class="p2-cal-day" aria-label="Thursday, December 24" aria-pressed="false">24</button>
+          <button class="p2-cal-day" aria-label="Friday, December 25" aria-pressed="false">25</button>
+          <button class="p2-cal-day" aria-label="Saturday, December 26" aria-pressed="false">26</button>
+          <button class="p2-cal-day" aria-label="Sunday, December 27" aria-pressed="false">27</button>
+          <button class="p2-cal-day" aria-label="Monday, December 28" aria-pressed="false">28</button>
+          <button class="p2-cal-day" aria-label="Tuesday, December 29" aria-pressed="false">29</button>
+          <button class="p2-cal-day" aria-label="Wednesday, December 30" aria-pressed="false">30</button>
+          <button class="p2-cal-day" aria-label="Thursday, December 31" aria-pressed="false">31</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY ============ -->
+  <section class="sc-sec" id="activity">
+    <h2 class="p2-h2">Activity, loading, empty</h2>
+    <p class="p2-lede">Three indeterminate states — one per hue so they read without the label. All of them stop under <code>prefers-reduced-motion</code>.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Activity</p>
+      <div class="p2-row" style="gap:36px">
+        <span class="p2-activity p2-blue" role="status"><span class="p2-spin" aria-hidden="true"></span>Running</span>
+        <span class="p2-activity p2-yellow" role="status"><span class="p2-wave-tri" aria-hidden="true"><i></i><i></i><i></i></span>Reviewing</span>
+        <span class="p2-activity p2-red" role="status"><span class="p2-pulse" aria-hidden="true"><i></i><i></i><i></i></span>Blocked</span>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Skeleton and empty state</p>
+      <div class="p2-grid" style="--min:280px;gap:24px">
+        <div class="p2-card" aria-busy="true" aria-label="Loading"><div class="p2-row" style="flex-wrap:nowrap;gap:12px"><span class="p2-skel p2-skel-sq"></span><span class="p2-skel p2-skel-circle"></span><div style="flex:1;display:grid;gap:8px"><span class="p2-skel" style="width:70%"></span><span class="p2-skel" style="width:45%"></span></div></div><div style="display:grid;gap:8px;margin-top:14px"><span class="p2-skel"></span><span class="p2-skel" style="width:88%"></span><span class="p2-skel" style="width:60%"></span></div></div>
+        <div class="p2-empty"><span class="p2-tri p2-yellow" style="font-size:28px" aria-hidden="true"></span><div class="p2-empty-title">No sweeps yet</div><p>Drop a manifest or start one from a previous run.</p><button class="p2-btn p2-btn-sm">New sweep</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONVERSATION ============ -->
+  <section class="sc-sec" id="conversation">
+    <h2 class="p2-h2">Sequence and conversation</h2>
+    <p class="p2-lede">The sequence's spine is a straight rule through numbered nodes (dark arc drew an arc). Four spines: mid-to-mid, inset, dashed and hued.</p>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Sequence</p>
+      <div class="p2-grid" style="--min:230px;gap:30px">
+        <div class="p2-sequence"><div class="p2-step"><span class="p2-step-node p2-blue">1</span><div class="p2-step-card"><h3 class="p2-step-title">Load</h3><p class="p2-step-body">Mid-to-mid spine.</p></div></div><div class="p2-step"><span class="p2-step-node p2-blue">2</span><div class="p2-step-card"><h3 class="p2-step-title">Clean</h3><p class="p2-step-body">Rows are filtered.</p></div></div><div class="p2-step is-done"><span class="p2-step-node p2-round">3</span><div class="p2-step-card"><h3 class="p2-step-title">Validate</h3><p class="p2-step-body">Green marks the step that validated.</p></div></div></div>
+        <div class="p2-sequence p2-spine-inset"><div class="p2-step"><span class="p2-step-node p2-red">1</span><div class="p2-step-card"><h3 class="p2-step-title">Inset</h3><p class="p2-step-body">The spine stops short of the nodes.</p></div></div><div class="p2-step"><span class="p2-step-node p2-red">2</span><div class="p2-step-card"><h3 class="p2-step-title">Split</h3><p class="p2-step-body">Two folds.</p></div></div><div class="p2-step"><span class="p2-step-node p2-red">3</span><div class="p2-step-card"><h3 class="p2-step-title">Fit</h3><p class="p2-step-body">One model.</p></div></div></div>
+        <div class="p2-sequence p2-spine-dashed"><div class="p2-step"><span class="p2-step-node p2-yellow">1</span><div class="p2-step-card"><h3 class="p2-step-title">Dashed</h3><p class="p2-step-body">In place of dark arc's single bow.</p></div></div><div class="p2-step"><span class="p2-step-node p2-yellow">2</span><div class="p2-step-card"><h3 class="p2-step-title">Review</h3><p class="p2-step-body">Held for a person.</p></div></div></div>
+        <div class="p2-sequence p2-spine-hued p2-green"><div class="p2-step"><span class="p2-step-node">1</span><div class="p2-step-card"><h3 class="p2-step-title">Hued</h3><p class="p2-step-body">The spine takes the hue.</p></div></div><div class="p2-step"><span class="p2-step-node">2</span><div class="p2-step-card"><h3 class="p2-step-title">Ship</h3><p class="p2-step-body">Written to the manifest.</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Transcript — the right-hand speaker takes the hue. Type in the composer.</p>
+      <div style="max-width:640px" class="p2-stack">
+        <div class="p2-transcript" id="sc-log">
+          <div class="p2-msg"><span class="p2-avatar p2-red">OP</span><div class="p2-msg-col"><div class="p2-msg-head"><span class="p2-msg-name">Operator</span><span class="p2-msg-time">14:23</span></div><div class="p2-bubble">Does the dark mode still read as Bauhaus?</div></div></div>
+          <div class="p2-msg p2-msg-right p2-blue"><span class="p2-avatar">RD</span><div class="p2-msg-col"><div class="p2-msg-head"><span class="p2-msg-name">Review Desk</span><span class="p2-msg-time">14:23</span></div><div class="p2-bubble">Circle, square, triangle. You were only using one.</div></div></div>
+          <div class="p2-event">Validated · 14:24</div>
+        </div>
+        <form class="p2-composer" id="sc-composer"><label class="p2-sr" for="sc-msg">Message</label><textarea id="sc-msg" rows="1" placeholder="Write a message…"></textarea><button class="p2-btn p2-btn-sm" type="submit">Send</button></form>
+      </div>
+    </div>
+
+    <div class="sc-demo" data-code>
+      <p class="p2-meta sc-cap">Assistant dock — model field, guide callout, a glow on the next click, rating, step navigation</p>
+      <div class="p2-assistant" style="max-width:520px">
+        <div class="p2-assistant-head"><span class="p2-h3" style="margin:0">Assistant</span><label class="p2-sr" for="sc-model">Model</label><input class="p2-input p2-input-sm" id="sc-model" list="sc-models" value="claude-sonnet-5-5" style="max-width:190px"><datalist id="sc-models"><option value="claude-sonnet-5-5"><option value="claude-opus-5-5"><option value="claude-haiku-5-5"></datalist></div>
+        <div class="p2-assistant-log p2-transcript">
+          <aside class="p2-guide" aria-label="Walkthrough guide"><span class="p2-guide-title">Step 2 of 5</span>Each row is a survey item. Look for the loading farthest from zero to see which factor it loads on most strongly.</aside>
+          <div class="p2-msg"><span class="p2-avatar p2-blue">AI</span><div class="p2-msg-col"><div class="p2-msg-head"><span class="p2-msg-name">Assistant</span><span class="p2-msg-time">now</span></div><div class="p2-bubble">I added PC1–PC3 and pinned the Iris view.</div><div class="p2-row" style="gap:6px"><button class="p2-rate" aria-label="Helpful" title="Helpful">+</button><button class="p2-rate" aria-label="Not helpful" title="Not helpful">−</button></div></div></div>
+        </div>
+        <div class="p2-assistant-foot">
+          <div class="p2-row" style="flex-wrap:nowrap"><button class="p2-btn p2-btn-sm p2-btn-outline p2-icon-btn" aria-label="Previous step: Load data" title="Back to Load data">◀</button><button class="p2-btn p2-yellow p2-glow" style="flex:1">Plot the scores</button></div>
+          <div class="p2-advice"><button class="p2-action" type="button">Analyze selected items</button><p class="p2-issue" data-severity="blocker">Item q7 has zero variance and will be dropped.</p><p class="p2-issue" data-severity="note">3 items are skewed; ordinal treatment is suggested.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKBENCH ============ -->
+  <section class="sc-sec" id="workbench">
+    <h2 class="p2-h2">Workbench</h2>
+    <p class="p2-lede">The plot grid keeps one DOM shape and only changes <code>data-panes</code> (1 to 4). With three panes the live view takes the full-height left column.</p>
+    <div class="sc-demo">
+      <p class="p2-meta sc-cap">Plot grid</p>
+      <div class="p2-seg" role="group" aria-label="Panes" data-p2-single="aria-pressed" data-sc-panes style="margin-bottom:14px"><button aria-pressed="false">1 pane</button><button aria-pressed="false">2 panes</button><button aria-pressed="true">3 panes</button><button aria-pressed="false">4 panes</button></div>
+      <div style="height:360px">
+        <div class="p2-plot-grid" data-panes="3" id="sc-grid">
+          <div class="p2-pane p2-blue"><span class="p2-pane-title">Active view</span><svg class="sc-scatter" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-seed="3"></svg></div>
+          <div class="p2-pane p2-red"><span class="p2-pane-title">Pinned view</span><svg class="sc-scatter" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-seed="7"></svg></div>
+          <div class="p2-pane p2-yellow"><span class="p2-pane-title">Pinned view</span><svg class="sc-scatter" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-seed="11"></svg></div>
+          <div class="p2-pane p2-green" hidden><span class="p2-pane-title">Pinned view</span><svg class="sc-scatter" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-seed="19"></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOKENS ============ -->
+  <section class="sc-sec" id="tokens">
+    <h2 class="p2-h2">Tokens</h2>
+    <p class="p2-lede">Read live from the current ground. The contrast table recomputes when you toggle, so it is the proof as well as the documentation. Text needs 4.5:1; borders, focus rings and fills that carry meaning need 3:1.</p>
+    <div class="sc-demo">
+      <p class="p2-meta sc-cap" id="sc-tok-cap">Palette</p>
+      <div class="sc-swatches" id="sc-swatches"></div>
+    </div>
+    <div class="sc-demo">
+      <p class="p2-meta sc-cap">Contrast</p>
+      <div class="p2-table-wrap"><table class="p2-table p2-table-dense p2-table-zebra" id="sc-contrast"><thead><tr><th scope="col">Pair</th><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col" class="p2-num">Ratio</th><th scope="col" class="p2-num">Needs</th><th scope="col">Result</th></tr></thead><tbody></tbody></table></div>
+      <p class="p2-note" id="sc-contrast-sum" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <footer class="sc-foot">
+    <p class="p2-note" style="margin:0">Primary2 · <code>primary2-theme.css</code> + optional <code>primary2-theme.js</code> · <a href="../README.md">README</a> · light and dark share one set of class names, switched by <code>data-theme="primary2light | primary2dark"</code>.</p>
+  </footer>
+</main>
+
+<div class="p2-toast-stack" id="sc-toasts" aria-live="polite"></div>
+
+<script src="./primary2-theme.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function all(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  /* ---- 1. an HTML view under every demo, captured before anything mutates it ---- */
+  all('.sc-demo[data-code]').forEach(function (demo) {
+    var clone = demo.cloneNode(true);
+    var cap = clone.querySelector('.sc-cap'); if (cap) cap.remove();
+    var lines = clone.innerHTML.replace(/<!--[\s\S]*?-->/g, '').split('\n');
+    while (lines.length && !lines[0].trim()) lines.shift();
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    var indent = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^ */)[0].length; }));
+    var code = lines.map(function (l) { return l.slice(indent).replace(/\s+$/, ''); }).join('\n').replace(/ hidden=""/g, ' hidden');
+    var d = el('details', 'p2-details sc-code'), s = el('summary', '', 'HTML'), pre = el('pre'), c = el('code', '', code);
+    pre.appendChild(c); d.appendChild(s); d.appendChild(pre); demo.appendChild(d);
+  });
+
+  /* ---- 2. floating toasts ---- */
+  var stack = $('#sc-toasts');
+  all('[data-sc-toast]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var tone = b.getAttribute('data-sc-toast'), err = tone === 'error';
+      var t = el('div', 'p2-toast p2-toast-in'); t.setAttribute('data-tone', tone); t.setAttribute('role', err ? 'alert' : 'status'); t.setAttribute('aria-atomic', 'true');
+      t.appendChild(el('span', 'p2-toast-icon', err ? '!' : '✓')).setAttribute('aria-hidden', 'true');
+      var body = el('span', 'p2-toast-body');
+      body.appendChild(el('span', 'p2-toast-title', err ? 'Export failed' : 'Manifest accepted'));
+      body.appendChild(el('span', 'p2-toast-text', err ? 'Diagnostics could not be written. Retry in a secure context.' : '77 rows validated, 0 dropped.'));
+      t.appendChild(body);
+      var x = el('button', 'p2-toast-dismiss', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss notification'); t.appendChild(x);
+      stack.appendChild(t);
+      setTimeout(function () { if (t.isConnected) { t.classList.add('p2-toast-out'); t.addEventListener('animationend', function () { t.remove(); }, { once: true }); } }, 5000);
+    });
+  });
+
+  /* ---- 3. live progress + stage steps ---- */
+  var bar = $('#sc-live-bar'), lab = $('#sc-live-l'), pc = $('#sc-live-p'), go = $('#sc-live-go'), timer = null, pct = 0;
+  function paintLive() {
+    var v = Math.min(100, Math.floor(pct));
+    bar.style.setProperty('--pct', v); bar.setAttribute('aria-valuenow', v); pc.textContent = v + '%';
+    var done = v >= 100; bar.classList.toggle('p2-green', done); bar.classList.toggle('p2-yellow', !done);
+    lab.textContent = done ? 'Complete' : (timer ? 'Running' : (v ? 'Paused' : 'Idle'));
+  }
+  go.addEventListener('click', function () {
+    if (pct >= 100) return;
+    if (timer) { clearInterval(timer); timer = null; go.textContent = 'Resume'; paintLive(); return; }
+    go.textContent = 'Pause';
+    timer = setInterval(function () { pct += 1 + Math.random() * 3; if (pct >= 100) { pct = 100; clearInterval(timer); timer = null; go.textContent = 'Done'; } paintLive(); }, 110);
+    paintLive();
+  });
+  $('#sc-live-reset').addEventListener('click', function () { clearInterval(timer); timer = null; pct = 0; go.textContent = 'Start'; paintLive(); });
+  var cur = 5, N = 8;
+  function paintSteps() {
+    all('#sc-steps > i').forEach(function (i, k) { i.className = k < cur - 1 ? 'is-on' : k === cur - 1 ? 'is-current' : ''; });
+    $('#sc-st-l').textContent = cur + '/' + N; $('#sc-steps').setAttribute('aria-label', 'Stage ' + cur + ' of ' + N);
+    $('#sc-st-prev').disabled = cur <= 1; $('#sc-st-next').disabled = cur >= N;
+  }
+  $('#sc-st-prev').addEventListener('click', function () { cur = Math.max(1, cur - 1); paintSteps(); });
+  $('#sc-st-next').addEventListener('click', function () { cur = Math.min(N, cur + 1); paintSteps(); });
+  paintSteps();
+
+  /* ---- 4. composer ---- */
+  var log = $('#sc-log'), form = $('#sc-composer'), box = $('#sc-msg');
+  function clock() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function say(name, text, right, avatar, hue) {
+    var m = el('div', 'p2-msg' + (right ? ' p2-msg-right p2-blue' : ''));
+    m.appendChild(el('span', 'p2-avatar' + (hue ? ' ' + hue : ''), avatar));
+    var col = el('div', 'p2-msg-col'), head = el('div', 'p2-msg-head');
+    head.appendChild(el('span', 'p2-msg-name', name)); head.appendChild(el('span', 'p2-msg-time', clock()));
+    col.appendChild(head); col.appendChild(el('div', 'p2-bubble', text)); m.appendChild(col); log.appendChild(m);
+    return m;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = box.value.trim(); if (!v) return;
+    say('You', v, true, 'YO'); box.value = ''; box.focus();
+    setTimeout(function () { say('Review Desk', 'Noted. It is in the transcript.', false, 'RD', 'p2-yellow'); }, 600);
+  });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+
+  /* ---- 5. plot grid ---- */
+  var grid = $('#sc-grid');
+  all('[data-sc-panes] > button').forEach(function (b, i) {
+    b.addEventListener('click', function () { grid.setAttribute('data-panes', i + 1); all('.p2-pane', grid).forEach(function (p, k) { p.hidden = k > i; }); });
+  });
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  all('.sc-scatter').forEach(function (svg) {
+    var r = rng(Number(svg.getAttribute('data-seed')) || 1), ns = 'http://www.w3.org/2000/svg';
+    var centers = [[60, 40, ''], [130, 80, 'b'], [100, 30, 'c']];
+    for (var i = 0; i < 54; i++) {
+      var c = centers[i % 3], u = r() + r() + r() - 1.5, v = r() + r() + r() - 1.5;
+      var dot = document.createElementNS(ns, 'circle'); dot.setAttribute('cx', (c[0] + u * 46).toFixed(1)); dot.setAttribute('cy', (c[1] + v * 34).toFixed(1)); dot.setAttribute('r', '3');
+      if (c[2]) dot.setAttribute('class', c[2]); svg.appendChild(dot);
+    }
+  });
+
+  /* ---- 6. tokens + contrast, recomputed on every theme change ---- */
+  var TOKENS = ['paper', 'surface', 'sunken', 'raised', 'ink', 'text', 'text-2', 'muted', 'rule', 'red', 'blue', 'yellow', 'green', 'grey', 'red-ink', 'blue-ink', 'yellow-ink', 'green-ink', 'grey-ink', 'red-tint', 'blue-tint', 'yellow-tint', 'green-tint', 'grey-tint'];
+  var PAIRS = [
+    ['Body text · paper', 'text', 'paper', 4.5], ['Body text · surface', 'text', 'surface', 4.5], ['Body text · sunken', 'text', 'sunken', 4.5],
+    ['Secondary text · surface', 'text-2', 'surface', 4.5], ['Secondary text · sunken', 'text-2', 'sunken', 4.5],
+    ['Muted text · paper', 'muted', 'paper', 4.5], ['Muted text · surface', 'muted', 'surface', 4.5], ['Muted text · sunken', 'muted', 'sunken', 4.5],
+    ['Table header · paper on ink', 'paper', 'ink', 4.5],
+    ['Text on red fill', 'on-red', 'red', 4.5], ['Text on blue fill', 'on-blue', 'blue', 4.5], ['Text on yellow fill', 'on-yellow', 'yellow', 4.5], ['Text on green fill', 'on-green', 'green', 4.5], ['Text on grey fill', 'on-grey', 'grey', 4.5],
+    ['Red ink · surface', 'red-ink', 'surface', 4.5], ['Red ink · paper', 'red-ink', 'paper', 4.5], ['Red ink · sunken', 'red-ink', 'sunken', 4.5],
+    ['Blue ink · surface', 'blue-ink', 'surface', 4.5], ['Blue ink · paper', 'blue-ink', 'paper', 4.5], ['Blue ink · sunken', 'blue-ink', 'sunken', 4.5],
+    ['Yellow ink · surface', 'yellow-ink', 'surface', 4.5], ['Yellow ink · paper', 'yellow-ink', 'paper', 4.5], ['Yellow ink · sunken', 'yellow-ink', 'sunken', 4.5],
+    ['Green ink · surface', 'green-ink', 'surface', 4.5], ['Green ink · paper', 'green-ink', 'paper', 4.5], ['Green ink · sunken', 'green-ink', 'sunken', 4.5],
+    ['Grey ink · surface', 'grey-ink', 'surface', 4.5], ['Grey ink · paper', 'grey-ink', 'paper', 4.5],
+    ['Body text · yellow tint', 'text', 'yellow-tint', 4.5], ['Body text · blue tint', 'text', 'blue-tint', 4.5], ['Body text · red tint', 'text', 'red-tint', 4.5],
+    ['Ink border · paper (3:1)', 'ink', 'paper', 3], ['Ink border · surface (3:1)', 'ink', 'surface', 3],
+    ['Focus ring · paper (3:1)', 'focus', 'paper', 3], ['Focus ring · surface (3:1)', 'focus', 'surface', 3]
+  ];
+  function tok(n) { return getComputedStyle(document.documentElement).getPropertyValue('--p2-' + n).trim().toLowerCase(); }
+  function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lum(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return 0.2126 * lin(parseInt(h.slice(0, 2), 16)) + 0.7152 * lin(parseInt(h.slice(2, 4), 16)) + 0.0722 * lin(parseInt(h.slice(4, 6), 16)); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function chip(hex) { var s = el('span', 'p2-sq'); s.style.background = hex; s.style.marginRight = '6px'; return s; }
+  function renderTokens() {
+    var theme = window.Primary2.getTheme();
+    $('#sc-tok-cap').textContent = 'Palette · ' + theme;
+    var sw = $('#sc-swatches'); sw.textContent = '';
+    TOKENS.forEach(function (n) {
+      var d = el('div', 'sc-sw'), i = el('i'), s = el('span'); i.style.background = 'var(--p2-' + n + ')';
+      s.appendChild(el('b', '', '--p2-' + n)); s.appendChild(el('code', '', tok(n))); d.appendChild(i); d.appendChild(s); sw.appendChild(d);
+    });
+    var tb = $('#sc-contrast tbody'); tb.textContent = ''; var bad = 0;
+    PAIRS.forEach(function (p) {
+      var fg = tok(p[1]), bg = tok(p[2]), r = ratio(fg, bg), ok = r >= p[3]; if (!ok) bad++;
+      var tr = el('tr'), a = el('td', '', p[0]), b = el('td'), c = el('td'), d = el('td', 'p2-num sc-ratio', r.toFixed(2) + ':1'), e = el('td', 'p2-num', p[3] + ':1'), f = el('td');
+      b.appendChild(chip(fg)); b.appendChild(document.createTextNode(fg)); c.appendChild(chip(bg)); c.appendChild(document.createTextNode(bg));
+      d.setAttribute('data-pass', ok ? 'pass' : 'fail');
+      f.appendChild(el('span', 'p2-badge ' + (ok ? 'p2-green' : 'p2-red'), ok ? 'Pass' : 'Fail'));
+      [a, b, c, d, e, f].forEach(function (x) { tr.appendChild(x); }); tb.appendChild(tr);
+    });
+    $('#sc-contrast-sum').textContent = (PAIRS.length - bad) + ' of ' + PAIRS.length + ' pairs pass in ' + theme + '. Fills are always outlined in ink, so a boundary never depends on fill-versus-ground contrast (blue #0045AD on black is only 2.4:1, which is why blue text and lines on dark use the lifted blue ink).';
+  }
+  renderTokens();
+  document.addEventListener('primary2:theme', renderTokens);
+})();
+</script>
+</body>
+</html>

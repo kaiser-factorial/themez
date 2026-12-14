@@ -36,6 +36,16 @@ Portable design systems. Zero dependencies. Pure HTML/CSS.
 | **Components** | 40+ — buttons, stats, sequence, transcript, forms, table, tabs, menus, calendar, activity, and more |
 | **Docs** | [README](dark_primary_theme/README.md) · [Class reference](dark_primary_theme/components/REFERENCE.html) |
 
+## ◧ [Primary2 Theme](primary2_theme/components/SHOWCASE.html) — Primary, Straight, Two Grounds
+
+| | |
+|---|---|
+| **Inspiration** | Primary theme colours on Dark Primary's component set, plus patterns from the Scatter Lab workbench |
+| **Colors** | Red `#E6171F` · Blue `#0045AD` · Yellow `#FFD600` · Green `#1A7A1A` on paper `#FAFAFA` (`primary2light`) or `#000000` (`primary2dark`) |
+| **Style** | Light/dark toggle, circle · square · triangle only, 3px ink borders, hard shadows, stepped motion, Courier Prime |
+| **Components** | Every Dark Primary component, plus dialogs, pull-tab drawers, stage progress, plot grid and assistant dock |
+| **Docs** | [README](primary2_theme/README.md) |
+
 ---
 
 ## Quick Start
@@ -56,6 +66,8 @@ Each theme is a single CSS file. Just include it and use the class names:
 **Primary Theme** follows Bauhaus principles — primary colors only, geometric purity, functional minimalism, hard shadows, no rounded corners.
 
 **Cyber Theme** follows terminal/hacker aesthetic — deep black backgrounds, neon green glow, monospace throughout, CRT scanline effects.
+
+**Primary2 Theme** keeps Primary's flat primary-colour fills and hard shadows, drops every curve, and ships as a pair: `primary2light` and `primary2dark`, switched by `data-theme`.
 
 ---
 
